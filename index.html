@@ -1,0 +1,1089 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Cafer Barber · Randevu</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cafer Barber">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0F1A17; --bg2:#13211D; --card:#172823; --card2:#1D332C; --line:#2A3E37; --line2:#3A5249;
+  --gold:#C9A86A; --gold2:#E3CB97; --ivory:#EEE6D5; --muted:#95A59D; --ox:#7E2A32; --ox2:#A33F4A;
+  --serif:"Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --sans:"Jost", "Futura", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ivory);font:16.5px/1.6 var(--sans);
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+[hidden]{display:none !important}
+a{color:var(--gold2)}
+button{font-family:inherit}
+.wrap{max-width:580px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted)}
+.small{font-size:14.5px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+
+/* ---------- Hero ---------- */
+.hero{min-height:92svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:calc(40px + env(safe-area-inset-top,0px)) 20px 64px;position:relative;overflow:hidden;
+  background:
+    radial-gradient(120% 70% at 50% 38%, transparent 0 40%, rgba(0,0,0,.55) 100%),
+    repeating-linear-gradient(90deg, rgba(238,230,213,.035) 0 1px, transparent 1px 3px, rgba(0,0,0,.18) 3px 4px, transparent 4px 22px),
+    var(--bg)}
+.hero .amblem{width:min(46vw,190px);height:auto;display:block;margin-bottom:26px}
+.mark{margin:0;font-weight:400}
+.mark .ad{display:block;font-family:var(--serif);font-size:clamp(68px,22vw,124px);line-height:.9;font-weight:500;letter-spacing:-.01em;color:var(--ivory)}
+.mark .alt{display:flex;align-items:center;gap:14px;justify-content:center;margin-top:12px;
+  font:500 clamp(15px,4.4vw,19px)/1 var(--sans);letter-spacing:.52em;padding-left:.52em;color:var(--gold)}
+.mark .alt::before,.mark .alt::after{content:"";width:38px;height:1px;background:var(--gold);opacity:.7}
+.logo-h{margin:0;width:min(94vw,600px)}
+.logo-h img{display:block;width:100%;height:auto;mix-blend-mode:lighten}
+.tag{color:var(--muted);margin:10px 0 34px;max-width:30ch;font-size:17px}
+.ring-draw{stroke-dasharray:591;stroke-dashoffset:591;animation:draw 1.8s .2s cubic-bezier(.6,.1,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.ring-draw{animation:none;stroke-dashoffset:0}}
+
+/* ---------- Buttons ---------- */
+.btn{appearance:none;border:1px solid var(--gold);border-radius:2px;font:500 16px/1 var(--sans);letter-spacing:.08em;
+  padding:18px 40px;min-height:56px;cursor:pointer;background:var(--gold);color:#1A140A}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn.wide{width:100%}
+.btn.ghost{background:transparent;color:var(--gold2)}
+.btn.sm{padding:11px 18px;min-height:44px;font-size:14.5px;letter-spacing:.04em}
+.btn.google{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--ivory);border-color:var(--ivory);color:#1b1b1b;letter-spacing:.02em}
+
+/* ---------- Steps ---------- */
+.step{padding:34px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+h2{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.15;margin:0 0 18px;color:var(--ivory)}
+h3{font-family:var(--serif);font-weight:500;font-size:21px;margin:0 0 14px}
+.berberler{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.berber{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 10px 18px;background:var(--card);
+  border:1px solid var(--line);border-radius:4px;color:var(--ivory);cursor:pointer;font:500 17px var(--sans)}
+.berber.sel{border-color:var(--gold);background:var(--card2);box-shadow:inset 0 0 0 1px var(--gold)}
+.mono{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);
+  box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px rgba(201,168,106,.45);
+  font:italic 500 30px/1 var(--serif);color:var(--gold2)}
+.berber.sel .mono{box-shadow:inset 0 0 0 4px var(--card2),inset 0 0 0 5px rgba(201,168,106,.6)}
+.days{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.day{flex:0 0 64px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:0;padding:10px 0;
+  border-radius:4px;background:var(--card);border:1px solid var(--line);color:var(--ivory);cursor:pointer;position:relative}
+.day small{font-size:12.5px;color:var(--muted)}
+.day b{font:500 23px/1.25 var(--serif)}
+.day.sel{background:var(--gold);border-color:var(--gold);color:#1A140A}
+.day.sel small{color:#4a3b1c}
+.day[disabled]{opacity:.3;cursor:default}
+.day .say{position:absolute;top:-8px;right:-5px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;
+  background:var(--ox2);color:#fff;font:600 12px/22px var(--sans)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.slot{padding:13px 0;border-radius:3px;background:var(--card);border:1px solid var(--line);color:var(--ivory);
+  font:500 16px var(--sans);font-variant-numeric:tabular-nums;cursor:pointer}
+.slot.sel{background:var(--gold);border-color:var(--gold);color:#1A140A}
+.slot[disabled]{opacity:.32;text-decoration:line-through;cursor:default}
+.slot.kapali{background:var(--ox);border-color:var(--ox2);text-decoration:line-through}
+.legend{margin:14px 0 0;font-size:14px;color:var(--muted)}
+label{display:block;font-weight:500;font-size:15px;margin:0 0 16px;color:var(--ivory)}
+input,select{display:block;width:100%;margin-top:7px;padding:14px;border-radius:3px;border:1px solid var(--line2);
+  background:var(--bg2);color:var(--ivory);font:16px var(--sans);min-height:52px}
+input::placeholder{color:#6d8178}
+.ozet{border:1px solid var(--line2);border-left:3px solid var(--gold);padding:14px 16px;margin:0 0 20px;background:var(--card)}
+.err{color:#f2b2ba;margin:-6px 0 14px;font-size:15px}
+.done{text-align:center}
+.done .ok{width:72px;height:72px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold2);font-size:32px}
+.benim{border:1px solid var(--gold);padding:16px 18px;margin:28px 0 0;background:var(--card)}
+.benim b{color:var(--gold2);font-weight:500}
+.foot{padding:36px 20px calc(30px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--muted);font-size:14.5px;border-top:1px solid var(--line);margin-top:24px}
+.foot p{margin:4px 0}
+.foot .fm{font:italic 500 22px var(--serif);color:var(--gold);margin-bottom:8px}
+
+/* ---------- Yönetim ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px 20px;margin:0 0 16px}
+.login{margin-top:calc(48px + env(safe-area-inset-top,0px));text-align:center}
+.login .amblem{width:110px;margin:0 auto 14px;display:block}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:calc(26px + env(safe-area-inset-top,0px)) 0 18px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.top h2{margin:0;font-size:28px}
+.secim{margin:0 0 16px}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin:0 0 20px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--muted);font:500 15.5px var(--sans);padding:12px 4px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--gold2);border-bottom-color:var(--gold)}
+.ust{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 12px}
+.ust p{margin:0;font-family:var(--serif);font-size:19px}
+.check{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;font-weight:400;color:var(--muted)}
+.check input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--gold)}
+.tablo{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;border:1px solid var(--line)}
+.tablo th{text-align:left;font:500 13.5px var(--sans);color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line2);background:var(--bg2)}
+.tablo td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tablo tr:last-child td{border-bottom:0}
+.tablo .t{font:500 18px var(--serif);color:var(--gold2);width:64px;white-space:nowrap}
+.tablo .musteri b{display:block;font-weight:500;font-size:16.5px}
+.tablo .musteri a{color:var(--muted);text-decoration:none;font-size:14.5px;white-space:nowrap}
+.tablo .acts .ic{display:flex;width:100%;margin:3px 0}
+.tablo tr.dolu{background:rgba(201,168,106,.06)}
+.tablo .bos{color:#5f7269}
+.tablo .kap{color:#c98b93;font-size:14.5px}
+.tablo .acts{text-align:right;white-space:nowrap;width:1%}
+.ic{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 11px;border-radius:2px;
+  border:1px solid var(--line2);background:transparent;color:var(--ivory);font:500 13.5px var(--sans);text-decoration:none;cursor:pointer;margin-left:4px}
+.ic.x{border-color:var(--ox2);color:#f0bcc3}
+.ic.x.onay{background:var(--ox2);color:#fff}
+.empty{padding:28px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line2)}
+.weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0 0 18px}
+.wd{padding:11px 0;border-radius:3px;border:1px solid var(--line2);background:transparent;color:var(--muted);font:500 14px var(--sans);cursor:pointer}
+.wd[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1A140A}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#kTum{margin:4px 0 14px}
+.kod{display:flex;gap:8px;align-items:stretch;margin:10px 0 0}
+.kod code{flex:1;display:flex;align-items:center;padding:0 12px;background:var(--bg2);border:1px solid var(--line2);font:500 15px ui-monospace,Menlo,monospace;color:var(--gold2);word-break:break-all;min-height:44px}
+.adimlar{margin:0;padding-left:20px;color:var(--muted);font-size:15px}
+.adimlar li{margin:3px 0}
+.brow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.brow:last-child{border-bottom:0}
+.brow .mono{width:46px;height:46px;font-size:22px}
+.brow b{display:block;font-weight:500}
+.brow span{color:var(--muted);font-size:14px;word-break:break-all}
+.duzen{grid-column:1/-1;padding-top:4px}
+
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,calc(100% + 60px));visibility:hidden;
+  background:var(--ivory);color:#15201c;padding:13px 22px;border-radius:2px;font-weight:500;max-width:92vw;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .25s ease,visibility .25s;z-index:20;text-align:center}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.demo{position:sticky;top:0;z-index:15;background:var(--ox);color:#fff;text-align:center;font-size:13.5px;
+  padding:calc(7px + env(safe-area-inset-top,0px)) 12px 7px}
+.demo .gec{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle}
+.demo .gec a{color:#fff;border:1px solid rgba(255,255,255,.55);padding:3px 10px;border-radius:2px;text-decoration:none;font-weight:500}
+.demo .gec a.on{background:#fff;color:var(--ox)}
+.kur{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:left;
+  border:1px solid var(--gold);background:var(--card2);padding:12px 14px;margin:0 0 18px}
+.kur img{width:52px;height:52px;border-radius:12px;display:block}
+.kur b{display:block;font-weight:500}
+.kur span{display:block;color:var(--muted);font-size:14px}
+.kurYardim{grid-column:1/-1;margin:2px 0 0;font-size:15px;color:var(--ivory)}
+.giris-kur{margin:22px 0 0}
+.fatal{background:var(--ox);color:#fff;padding:14px;text-align:center;margin:0}
+</style>
+</head>
+<body>
+
+<div class="demo" id="demoBar" hidden>Demo modu: veriler sadece bu cihazda tutulur.
+  <span class="gec"><a href="#" id="gecMusteri">Müşteri sitesi</a><a href="#yonetim" id="gecYonetim">Yönetim</a></span></div>
+
+<!-- ================= MÜŞTERİ SAYFASI ================= -->
+<div id="musteri">
+  <header class="hero">
+    <h1 class="logo-h"><img src="logo.webp" alt="Cafer Barber" width="1200" height="627" fetchpriority="high"></h1>
+    <p class="tag">Berberini seç, boş saatleri gör, randevunu saniyeler içinde al.</p>
+    <button class="btn" id="randevuBtn">Randevu Al</button>
+  </header>
+
+  <main class="wrap" id="randevu" hidden>
+    <div id="benim"></div>
+    <section class="step" id="adimBerber">
+      <h2>Berberini seç</h2>
+      <div class="berberler" id="berberler"></div>
+    </section>
+    <section class="step" id="adimGun" hidden>
+      <h2>Gün seç</h2>
+      <div class="days" id="gunler"></div>
+    </section>
+    <section class="step" id="adimSaat" hidden>
+      <h2>Saat seç</h2>
+      <div class="slots" id="saatler"></div>
+      <p class="legend" id="saatNot">Üstü çizili saatler dolu.</p>
+    </section>
+    <section class="step" id="adimBilgi" hidden>
+      <h2>Bilgilerin</h2>
+      <p class="ozet" id="ozet"></p>
+      <label>Adın soyadın<input id="ad" autocomplete="name" maxlength="40" placeholder="Örn. Ahmet Yılmaz"></label>
+      <label>Telefon numaran<input id="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="05xx xxx xx xx"></label>
+      <p class="err" id="formHata" hidden></p>
+      <button class="btn wide" id="onayBtn">Randevuyu onayla</button>
+    </section>
+    <section class="step done" id="tamam" hidden>
+      <div class="ok" aria-hidden="true">✓</div>
+      <h2>Randevun alındı</h2>
+      <p id="tamamMetin"></p>
+      <button class="btn ghost" id="yeniBtn">Yeni randevu al</button>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="fm">Cafer Barber</p>
+    <p id="dukkanBilgi"></p>
+  </footer>
+</div>
+
+<!-- ================= YÖNETİM (#yonetim) ================= -->
+<div id="yonetim" hidden>
+  <div class="wrap">
+    <div id="giris" class="card login">
+      <div data-amblem="giris"></div>
+      <h2>Yönetim</h2>
+      <p class="muted" id="gAciklama">Gmail hesabınla giriş yap.</p>
+      <div id="gDemo" hidden>
+        <label style="text-align:left">Kim olarak gireceksin?<select id="gDemoSec"></select></label>
+      </div>
+      <button class="btn google wide" id="gBtn">
+        <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.2 5.6c4.2-3.9 7.1-9.6 7.1-17.1z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.2-5.6c-2 1.4-4.7 2.3-8.7 2.3-6.3 0-11.7-4-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>
+        <span>Google ile giriş yap</span>
+      </button>
+      <p class="err" id="gHata" hidden style="margin:14px 0 0"></p>
+      <div class="giris-kur"><div class="kur" hidden>
+        <img src="icon-192.png" alt="" width="52" height="52">
+        <div><b>Uygulamayı telefona yükle</b><span>Ana ekrandan tek dokunuşla aç.</span></div>
+        <button class="btn sm kurBtn">Yükle</button>
+        <p class="kurYardim" hidden></p>
+      </div></div>
+    </div>
+
+    <div id="yetkisiz" class="card login" hidden>
+      <h2>Yetki yok</h2>
+      <p class="muted"><span id="yEmail"></span> hesabı henüz eklenmemiş. Yöneticiden seni bu Gmail ile eklemesini iste.</p>
+      <button class="btn ghost wide" data-cikis>Başka hesapla gir</button>
+    </div>
+
+    <div id="pano" hidden>
+      <div class="top">
+        <div><div class="small muted" id="pRol"></div><h2 id="pAd"></h2></div>
+        <button class="btn ghost sm" data-cikis>Çıkış</button>
+      </div>
+      <div class="kur" hidden>
+        <img src="icon-192.png" alt="" width="52" height="52">
+        <div><b>Uygulamayı telefona yükle</b><span>Ana ekrandan tek dokunuşla aç.</span></div>
+        <button class="btn sm kurBtn">Yükle</button>
+        <p class="kurYardim" hidden></p>
+      </div>
+      <label class="secim" id="pSecWrap" hidden>Görüntülenen berber<select id="pSec"></select></label>
+      <div class="tabs" role="tablist" id="tabs">
+        <button role="tab" data-tab="tablo" class="on" aria-selected="true">Günlük tablo</button>
+        <button role="tab" data-tab="ayar" aria-selected="false">Saatler</button>
+        <button role="tab" data-tab="berber" aria-selected="false" hidden id="tabBerberBtn">Berberler</button>
+      </div>
+
+      <!-- Günlük tablo -->
+      <section id="tabTablo">
+        <div id="tabloYok" class="empty" hidden>Henüz berber yok. Berberler sekmesinden ekle.</div>
+        <div id="tabloVar">
+          <div class="days" id="pGunler"></div>
+          <div class="ust">
+            <p id="pOzet"></p>
+            <label class="check"><input type="checkbox" id="sadeceDolu"> Boş saatleri gizle</label>
+          </div>
+          <div id="pTablo"></div>
+        </div>
+      </section>
+
+      <!-- Saatler / bildirim -->
+      <section id="tabAyar" hidden>
+        <div class="card">
+          <h3>Randevu bildirimi</h3>
+          <p class="small muted" style="margin:-4px 0 12px">Telefon kilitliyken de bildirim gelmesi için:</p>
+          <ol class="adimlar">
+            <li>Telefona <b>ntfy</b> uygulamasını yükle (Play Store / App Store).</li>
+            <li>Uygulamada + tuşuna bas, aşağıdaki kodu yaz ve abone ol.</li>
+          </ol>
+          <div class="kod"><code id="ntfyKod">—</code><button class="btn ghost sm" id="kodKopya">Kopyala</button></div>
+          <p class="small muted" style="margin:18px 0 10px">Bu sayfa açıkken de sesli bildirim alırsın.</p>
+          <button class="btn ghost wide sm" id="bildirimBtn">Tarayıcı bildirimlerini aç</button>
+        </div>
+        <div class="card">
+          <h3>Çalışma saatleri</h3>
+          <div class="weekdays" id="mGunler"></div>
+          <div class="row2">
+            <label>Açılış<input type="time" id="mBas" step="300"></label>
+            <label>Kapanış<input type="time" id="mBit" step="300"></label>
+          </div>
+          <label>Randevu süresi
+            <select id="mSure">
+              <option value="15">15 dakika</option><option value="20">20 dakika</option>
+              <option value="30">30 dakika</option><option value="40">40 dakika</option>
+              <option value="45">45 dakika</option><option value="60">60 dakika</option>
+            </select>
+          </label>
+          <button class="btn wide" id="mKaydet">Saatleri kaydet</button>
+        </div>
+        <div class="card">
+          <h3>Gün veya saat kapat</h3>
+          <p class="small muted" style="margin:-6px 0 12px">Kapattığın saatleri müşteriler seçemez. Açmak için tekrar dokun.</p>
+          <div class="days" id="kGunler"></div>
+          <button class="btn ghost wide sm" id="kTum"></button>
+          <div class="slots" id="kSaatler"></div>
+        </div>
+      </section>
+
+      <!-- Berberler (sadece yönetici) -->
+      <section id="tabBerber" hidden>
+        <div class="card">
+          <h3>Berber ekle</h3>
+          <label>Adı<input id="bAd" maxlength="30" placeholder="Örn. Mehmet"></label>
+          <label>Gmail adresi<input id="bMail" type="email" inputmode="email" autocomplete="off" placeholder="ornek@gmail.com"></label>
+          <p class="err" id="bHata" hidden></p>
+          <button class="btn wide" id="bEkle">Berberi ekle</button>
+          <p class="small muted" style="margin:12px 0 0">Eklediğin berber bu sayfaya kendi Gmail'iyle girer ve sadece kendi randevularını görür.</p>
+        </div>
+        <div class="card">
+          <h3>Berberler</h3>
+          <div id="bListe"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+/* =====================================================================
+   AYARLAR — sadece burayı düzenle
+   ===================================================================== */
+const CONFIG = {
+  // Firebase'i bağlayınca null yerine config'i yapıştır:
+  // firebase: { apiKey:"...", authDomain:"...", projectId:"...", storageBucket:"...", messagingSenderId:"...", appId:"..." },
+  firebase: null,
+
+  // Yönetici Gmail'leri (berber ekleyip silebilenler). firestore.rules içine de aynısını yaz.
+  yoneticiler: ["caferbarber@gmail.com"],
+
+  gunSayisi: 14,                       // müşteri kaç gün ilerisine randevu alabilir
+  dukkan: { telefon: "", adres: "" },  // doldurursan sayfanın altında görünür
+};
+
+const VARSAYILAN = { gunler:[1,2,3,4,5,6], bas:"10:00", bit:"21:00", sure:30, kapali:{} };
+
+/* ---------- Yardımcılar ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const tarihStr = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const bugun = () => tarihStr(new Date());
+const tarihObj = t => new Date(t + "T12:00:00");
+const dk = s => { const [h,m] = s.split(":").map(Number); return h*60+m; };
+const saatStr = m => pad(Math.floor(m/60)) + ":" + pad(m%60);
+const GUN_KISA = ["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
+const GUN_UZUN = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+const AY = ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
+const AY_UZUN = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const uzunTarih = t => { const d = tarihObj(t); return `${d.getDate()} ${AY_UZUN[d.getMonth()]} ${GUN_UZUN[d.getDay()]}`; };
+const slotId = r => `${r.berber}_${r.tarih}_${r.saat.replace(":","")}`;
+const harf = ad => (String(ad).trim()[0] || "?").toLocaleUpperCase("tr");
+const mailGecerli = m => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);
+const rastgele = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), x => "abcdefghjkmnpqrstuvwxyz23456789"[x % 31]).join("");
+function yeniId(ad){
+  const tr = {ç:"c",ğ:"g",ı:"i",ö:"o",ş:"s",ü:"u"};
+  const s = ad.toLocaleLowerCase("tr").replace(/[çğıöşü]/g, c => tr[c]).replace(/[^a-z0-9]+/g, "").slice(0, 12) || "berber";
+  return s + "-" + rastgele(4);
+}
+function gunListesi(n){
+  const out = [], d = new Date(); d.setHours(12,0,0,0);
+  for (let i = 0; i < n; i++){ out.push(new Date(d)); d.setDate(d.getDate()+1); }
+  return out;
+}
+function tumSlotlar(a){
+  const out = [], s = Number(a.sure) || 30;
+  for (let t = dk(a.bas); t + s <= dk(a.bit); t += s) out.push(saatStr(t));
+  return out;
+}
+function gecmisFiltre(t, list){
+  if (t !== bugun()) return list;
+  const n = new Date(), simdi = n.getHours()*60 + n.getMinutes() + 10;
+  return list.filter(x => dk(x) >= simdi);
+}
+const calisiyor = (a, t) => (a.gunler || []).includes(tarihObj(t).getDay());
+function uygunSaatler(a, t){
+  if (!calisiyor(a, t)) return [];
+  const kap = (a.kapali || {})[t] || [];
+  if (kap.includes("*")) return [];
+  return gecmisFiltre(t, tumSlotlar(a).filter(x => !kap.includes(x)));
+}
+function telDuzenle(v){
+  let d = String(v).replace(/\D/g, "");
+  if (d.startsWith("90") && d.length === 12) d = d.slice(2);
+  if (d.length === 10 && d[0] === "5") d = "0" + d;
+  return /^05\d{9}$/.test(d) ? d : null;
+}
+const telGoster = t => t && t.length === 11 ? `${t.slice(0,4)} ${t.slice(4,7)} ${t.slice(7,9)} ${t.slice(9)}` : (t || "");
+function temizKapali(k){
+  const out = {}, b = bugun();
+  for (const [t, v] of Object.entries(k || {})) if (t >= b && v && v.length) out[t] = v;
+  return out;
+}
+const temizAyar = a => ({ gunler:[...a.gunler], bas:a.bas, bit:a.bit, sure:Number(a.sure), kapali:temizKapali(a.kapali) });
+function gunButonlari(sec, attr, sayac, kapaliMi){
+  return gunListesi(CONFIG.gunSayisi).map(d => {
+    const t = tarihStr(d), n = sayac ? sayac(t) : 0, kap = kapaliMi ? kapaliMi(t) : false;
+    return `<button class="day${sec === t ? " sel" : ""}" ${attr}="${t}" ${kap ? "disabled" : ""}>
+      ${n ? `<span class="say">${n}</span>` : ""}
+      <small>${t === bugun() ? "Bugün" : GUN_KISA[d.getDay()]}</small><b>${d.getDate()}</b><small>${AY[d.getMonth()]}</small></button>`;
+  }).join("");
+}
+
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 3600);
+}
+function sesHazirla(){ try{ if (!bip.c) bip.c = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){} }
+function bip(){
+  try{
+    const c = bip.c; if (!c) return;
+    [0, .22].forEach(gec => {
+      const o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + gec;
+      o.frequency.value = gec ? 1175 : 880;
+      g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.35, t0 + .02);
+      g.gain.exponentialRampToValueAtTime(.0001, t0 + .5);
+      o.connect(g).connect(c.destination); o.start(t0); o.stop(t0 + .55);
+    });
+  }catch(e){}
+  if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+}
+function lsGet(k, def){ try{ return JSON.parse(localStorage.getItem(k)) ?? def; }catch(e){ return def; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+
+/* Amblem */
+function amblem(key, cizim){
+  const p = "arc-" + key;
+  return `<svg class="amblem" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><path id="${p}" d="M 27,100 A 73,73 0 0 1 173,100"/></defs>
+    <circle cx="100" cy="100" r="94" fill="none" stroke="#C9A86A" stroke-width="1.6" class="${cizim ? "ring-draw" : ""}" transform="rotate(-90 100 100)"/>
+    <circle cx="100" cy="100" r="88" fill="none" stroke="#C9A86A" stroke-width=".7" opacity=".55"/>
+    <circle cx="100" cy="100" r="57" fill="none" stroke="#C9A86A" stroke-width=".7" opacity=".55"/>
+    <text font-family="Jost, Futura, sans-serif" font-weight="500" font-size="12.5" letter-spacing="5.2" fill="#C9A86A" text-anchor="middle">
+      <textPath href="#${p}" startOffset="50%">CAFER BARBER</textPath></text>
+    <g fill="#C9A86A">
+      <rect x="23" y="96" width="7" height="7" transform="rotate(45 26.5 99.5)"/>
+      <rect x="170" y="96" width="7" height="7" transform="rotate(45 173.5 99.5)"/>
+    </g>
+    <text x="100" y="121" font-family="Bodoni Moda, Didot, Georgia, serif" font-style="italic" font-weight="500" font-size="56" fill="#EEE6D5" text-anchor="middle" letter-spacing="-3">CB</text>
+    <g fill="none" stroke="#C9A86A" stroke-width="1.3" stroke-linecap="round">
+      <circle cx="93.5" cy="178" r="3.4"/><circle cx="106.5" cy="178" r="3.4"/>
+      <path d="M95.8 175.3 L106 162.5 M104.2 175.3 L94 162.5"/>
+    </g>
+  </svg>`;
+}
+document.querySelectorAll("[data-amblem]").forEach(el => el.outerHTML = amblem(el.dataset.amblem, el.dataset.amblem === "hero"));
+
+/* =====================================================================
+   VERİ KATMANI — Demo (localStorage) veya Firebase
+   ===================================================================== */
+function demoApi(){
+  const KEY = "cb_demo_v2";
+  const seed = () => {
+    const b = [["cafer","Cafer"],["mehmet","Mehmet"],["ali","Ali"],["emre","Emre"]];
+    return {
+      berberler: Object.fromEntries(b.map(([id, ad], i) => [id, { ad, sira:i, bildirim:"caferbarber-" + rastgele(10) }])),
+      yetkiler: Object.fromEntries(b.map(([id]) => [id + "@demo.com", { berber:id }])),
+      ayarlar:{}, randevular:{},
+    };
+  };
+  const load = () => lsGet(KEY, null) || seed();
+  let db = load(); lsSet(KEY, db);
+  const subs = new Set(), authSubs = new Set();
+  const emit = () => subs.forEach(f => f());
+  const save = () => { lsSet(KEY, db); emit(); };
+  const sub = f => { subs.add(f); f(); return () => subs.delete(f); };
+  window.addEventListener("storage", e => { if (e.key === KEY){ db = load(); emit(); } });
+  let user = null; try{ user = sessionStorage.getItem("cb_demo_user"); }catch(e){}
+  const yonetici = "cafer@demo.com";
+  return {
+    demo: true,
+    demoHesaplar: () => Object.entries(db.yetkiler).map(([email, y]) => ({ email, ad: (db.berberler[y.berber] || {}).ad || email, yonetici: email === yonetici })),
+    watchBerberler: cb => sub(() => cb(Object.entries(db.berberler).map(([id, v]) => ({ id, ...v })).sort((a,b) => a.sira - b.sira))),
+    watchYetkiler: cb => sub(() => cb(Object.entries(db.yetkiler).map(([email, v]) => ({ email, ...v })))),
+    async berberEkle(ad, email){ const id = yeniId(ad); db.berberler[id] = { ad, sira:Date.now(), bildirim:"caferbarber-" + rastgele(10) }; db.yetkiler[email] = { berber:id }; save(); },
+    async berberGuncelle(id, ad, eskiMail, yeniMail){
+      db.berberler[id].ad = ad;
+      if (eskiMail !== yeniMail){ if (eskiMail) delete db.yetkiler[eskiMail]; db.yetkiler[yeniMail] = { berber:id }; }
+      save();
+    },
+    async berberSil(id, email){ delete db.berberler[id]; if (email) delete db.yetkiler[email]; save(); },
+    async rol(email){ return { yonetici: email === yonetici, berber: (db.yetkiler[email] || {}).berber || null }; },
+    watchAyar: (id, cb) => sub(() => cb({ ...VARSAYILAN, ...(db.ayarlar[id] || {}) })),
+    saveAyar: async (id, data) => { db.ayarlar[id] = data; save(); },
+    watchDolu: (b, t, cb) => sub(() => cb(Object.values(db.randevular).filter(r => r.berber === b && r.tarih === t).map(r => r.saat))),
+    async book(r){
+      db = load(); const id = slotId(r);
+      if (db.randevular[id]) throw new Error("dolu");
+      db.randevular[id] = { ...r, id, olusturma: Date.now() }; save(); return id;
+    },
+    async login(email){ user = email; try{ sessionStorage.setItem("cb_demo_user", email); }catch(e){} authSubs.forEach(f => f(user)); },
+    async logout(){ user = null; try{ sessionStorage.removeItem("cb_demo_user"); }catch(e){} authSubs.forEach(f => f(null)); },
+    onAuth(cb){ authSubs.add(cb); cb(user); },
+    watchRandevular: (b, cb) => sub(() => cb(Object.values(db.randevular).filter(r => r.berber === b))),
+    async cancel(id){ delete db.randevular[id]; save(); },
+  };
+}
+
+async function firebaseApi(){
+  const v = "10.12.2", base = `https://www.gstatic.com/firebasejs/${v}/`;
+  const [{ initializeApp }, F, A] = await Promise.all([
+    import(base + "firebase-app.js"), import(base + "firebase-firestore.js"), import(base + "firebase-auth.js")
+  ]);
+  const app = initializeApp(CONFIG.firebase);
+  const fs = F.getFirestore(app), auth = A.getAuth(app);
+  const d = (...p) => F.doc(fs, ...p);
+  const hata = cb => e => { console.error(e); if (cb) cb(); };
+  return {
+    demo: false,
+    watchBerberler: cb => F.onSnapshot(F.collection(fs, "berberler"),
+      s => cb(s.docs.map(x => ({ id:x.id, ...x.data() })).sort((a,b) => (a.sira||0) - (b.sira||0))), hata(() => cb([]))),
+    watchYetkiler: cb => F.onSnapshot(F.collection(fs, "yetkiler"), s => cb(s.docs.map(x => ({ email:x.id, ...x.data() }))), hata()),
+    async berberEkle(ad, email){
+      const id = yeniId(ad), b = F.writeBatch(fs);
+      b.set(d("berberler", id), { ad, sira:Date.now(), bildirim:"caferbarber-" + rastgele(10) });
+      b.set(d("yetkiler", email), { berber:id });
+      await b.commit();
+    },
+    async berberGuncelle(id, ad, eskiMail, yeniMail){
+      const b = F.writeBatch(fs);
+      b.update(d("berberler", id), { ad });
+      if (eskiMail !== yeniMail){ if (eskiMail) b.delete(d("yetkiler", eskiMail)); b.set(d("yetkiler", yeniMail), { berber:id }); }
+      await b.commit();
+    },
+    async berberSil(id, email){
+      const b = F.writeBatch(fs);
+      b.delete(d("berberler", id)); if (email) b.delete(d("yetkiler", email));
+      await b.commit();
+    },
+    async rol(email){
+      const yonetici = CONFIG.yoneticiler.map(x => x.toLowerCase()).includes(email);
+      let berber = null;
+      try{ const s = await F.getDoc(d("yetkiler", email)); if (s.exists()) berber = s.data().berber; }catch(e){ console.error(e); }
+      return { yonetici, berber };
+    },
+    watchAyar: (id, cb) => F.onSnapshot(d("ayarlar", id),
+      s => cb({ ...VARSAYILAN, ...(s.exists() ? s.data() : {}) }), hata(() => cb({ ...VARSAYILAN }))),
+    saveAyar: (id, data) => F.setDoc(d("ayarlar", id), data),
+    watchDolu: (b, t, cb) => F.onSnapshot(
+      F.query(F.collection(fs, "dolu"), F.where("berber", "==", b), F.where("tarih", "==", t)),
+      s => cb(s.docs.map(x => x.data().saat)), hata(() => cb([]))),
+    async book(r){
+      const id = slotId(r), b = F.writeBatch(fs);
+      b.set(d("dolu", id), { berber:r.berber, tarih:r.tarih, saat:r.saat });
+      b.set(d("randevular", id), { ...r, olusturma: F.serverTimestamp() });
+      try{ await b.commit(); }
+      catch(e){ if (e.code === "permission-denied") throw new Error("dolu"); throw e; }
+      return id;
+    },
+    async login(){
+      const p = new A.GoogleAuthProvider(); p.setCustomParameters({ prompt:"select_account" });
+      try{ await A.signInWithPopup(auth, p); }
+      catch(e){
+        if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") return A.signInWithRedirect(auth, p);
+        throw e;
+      }
+    },
+    logout: () => A.signOut(auth),
+    onAuth: cb => A.onAuthStateChanged(auth, u => cb(u && u.email ? u.email.toLowerCase() : null)),
+    watchRandevular: (b, cb) => F.onSnapshot(
+      F.query(F.collection(fs, "randevular"), F.where("berber", "==", b)),
+      s => cb(s.docs.map(x => ({ id:x.id, ...x.data() }))),
+      e => { console.error(e); toast("Randevular yüklenemedi. Sayfayı yenile."); }),
+    async cancel(id){
+      const b = F.writeBatch(fs);
+      b.delete(d("dolu", id)); b.delete(d("randevular", id));
+      await b.commit();
+    },
+  };
+}
+
+let api;
+try{ api = CONFIG.firebase ? await firebaseApi() : demoApi(); }
+catch(e){
+  console.error(e);
+  document.body.insertAdjacentHTML("afterbegin", '<p class="fatal">Site bağlanamadı. İnternetini kontrol edip sayfayı yenile.</p>');
+}
+if (api && api.demo) $("#demoBar").hidden = false;
+
+/* Dükkan bilgisi */
+{
+  const p = [];
+  if (CONFIG.dukkan.adres) p.push(esc(CONFIG.dukkan.adres));
+  if (CONFIG.dukkan.telefon) p.push(`<a href="tel:${esc(CONFIG.dukkan.telefon.replace(/\s/g,""))}">${esc(CONFIG.dukkan.telefon)}</a>`);
+  $("#dukkanBilgi").innerHTML = p.join("<br>");
+}
+
+/* Berber listesi (herkes için ortak) */
+let BERBERLER = [];
+const berberBul = id => BERBERLER.find(b => b.id === id);
+const berberAd = id => (berberBul(id) || {}).ad || "Berber";
+const berberDinleyiciler = new Set();
+if (api) api.watchBerberler(list => { BERBERLER = list; berberDinleyiciler.forEach(f => f()); });
+
+/* =====================================================================
+   MÜŞTERİ — randevu alma
+   ===================================================================== */
+const st = { berber:null, tarih:null, saat:null, ayar:null, dolu:[], unAyar:null, unDolu:null };
+const kaydir = el => setTimeout(() => el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start" }), 60);
+
+function renderBenim(){
+  const list = lsGet("cb_benim", []).filter(r => r.tarih >= bugun())
+    .sort((a,b) => (a.tarih + a.saat).localeCompare(b.tarih + b.saat));
+  lsSet("cb_benim", list);
+  const r = list[0];
+  $("#benim").innerHTML = r ? `<div class="benim">Yaklaşan randevun: <b>${esc(r.ad || berberAd(r.berber))}</b> ile ${esc(uzunTarih(r.tarih))}, saat <b>${esc(r.saat)}</b>${CONFIG.dukkan.telefon ? `<div class="small muted" style="margin-top:6px">Gelemeyeceksen dükkânı ara: ${esc(CONFIG.dukkan.telefon)}</div>` : ""}</div>` : "";
+}
+function renderBerberler(){
+  if (st.berber && !berberBul(st.berber)){ sifirla(); adimlar(); }
+  $("#berberler").innerHTML = BERBERLER.length ? BERBERLER.map(b => `
+    <button class="berber${st.berber === b.id ? " sel" : ""}" data-berber="${esc(b.id)}" aria-pressed="${st.berber === b.id}">
+      <span class="mono">${esc(harf(b.ad))}</span><span>${esc(b.ad)}</span>
+    </button>`).join("") : '<p class="muted" style="grid-column:1/-1">Berber listesi yükleniyor…</p>';
+}
+berberDinleyiciler.add(renderBerberler);
+function renderGunler(){
+  if (!st.ayar){ $("#gunler").innerHTML = '<p class="muted">Yükleniyor…</p>'; return; }
+  $("#gunler").innerHTML = gunButonlari(st.tarih, "data-gun", null, t => uygunSaatler(st.ayar, t).length === 0);
+}
+function renderSaatler(){
+  const list = uygunSaatler(st.ayar, st.tarih);
+  $("#saatNot").hidden = !list.length;
+  if (!list.length){ $("#saatler").innerHTML = '<p class="muted" style="grid-column:1/-1;margin:0">Bu gün için boş saat kalmadı. Başka bir gün seç.</p>'; return; }
+  $("#saatler").innerHTML = list.map(s => {
+    const dolu = st.dolu.includes(s);
+    return `<button class="slot${st.saat === s ? " sel" : ""}" data-saat="${s}" ${dolu ? `disabled aria-label="${s} dolu"` : ""}>${s}</button>`;
+  }).join("");
+}
+function adimlar(){
+  $("#adimGun").hidden = !st.berber;
+  $("#adimSaat").hidden = !st.tarih;
+  $("#adimBilgi").hidden = !st.saat;
+  if (st.saat) $("#ozet").innerHTML = `<b>${esc(berberAd(st.berber))}</b> ile ${esc(uzunTarih(st.tarih))}, saat <b>${esc(st.saat)}</b>`;
+}
+function sifirla(){
+  if (st.unAyar) st.unAyar(); if (st.unDolu) st.unDolu();
+  Object.assign(st, { berber:null, tarih:null, saat:null, ayar:null, dolu:[], unAyar:null, unDolu:null });
+}
+function secBerber(id){
+  sifirla(); st.berber = id;
+  renderBerberler(); renderGunler(); adimlar();
+  st.unAyar = api.watchAyar(id, a => { st.ayar = a; renderGunler(); if (st.tarih) renderSaatler(); });
+  kaydir($("#adimGun"));
+}
+function secGun(t){
+  if (st.unDolu) st.unDolu();
+  Object.assign(st, { tarih:t, saat:null, dolu:[] });
+  renderGunler(); renderSaatler(); adimlar();
+  st.unDolu = api.watchDolu(st.berber, t, d => {
+    st.dolu = d;
+    if (st.saat && !st.kaydediliyor && d.includes(st.saat)){ st.saat = null; adimlar(); toast("Seçtiğin saat az önce doldu. Başka bir saat seç."); }
+    renderSaatler();
+  });
+  kaydir($("#adimSaat"));
+}
+function secSaat(s){
+  st.saat = s; renderSaatler(); adimlar();
+  const k = lsGet("cb_bilgi", {});
+  if (!$("#ad").value && k.ad) $("#ad").value = k.ad;
+  if (!$("#tel").value && k.tel) $("#tel").value = telGoster(k.tel);
+  kaydir($("#adimBilgi"));
+}
+function formHata(m){ const e = $("#formHata"); e.textContent = m; e.hidden = !m; }
+function telefonaBildir(berber, r){
+  if (api.demo) return;
+  const b = berberBul(berber); if (!b || !b.bildirim) return;
+  try{
+    fetch("https://ntfy.sh/", { method:"POST", keepalive:true, body: JSON.stringify({
+      topic: b.bildirim, title: "Yeni randevu", tags: ["barber"],
+      message: `${uzunTarih(r.tarih)}, saat ${r.saat}`,
+      click: location.href.split("#")[0] + "#yonetim",
+    })}).catch(() => {});
+  }catch(e){}
+}
+
+$("#randevuBtn").onclick = () => { $("#randevu").hidden = false; renderBenim(); renderBerberler(); kaydir($("#randevu")); };
+$("#randevu").addEventListener("click", e => {
+  const b = e.target.closest("[data-berber]"); if (b) return secBerber(b.dataset.berber);
+  const g = e.target.closest("[data-gun]");    if (g && !g.disabled) return secGun(g.dataset.gun);
+  const s = e.target.closest("[data-saat]");   if (s && !s.disabled) return secSaat(s.dataset.saat);
+});
+$("#onayBtn").onclick = async () => {
+  const ad = $("#ad").value.trim().replace(/\s+/g, " ");
+  const tel = telDuzenle($("#tel").value);
+  if (ad.length < 2) return formHata("Adını yaz.");
+  if (!tel) return formHata("Telefon numarasını 05xx xxx xx xx şeklinde yaz.");
+  formHata("");
+  const btn = $("#onayBtn"); btn.disabled = true; btn.textContent = "Kaydediliyor…";
+  const r = { berber:st.berber, tarih:st.tarih, saat:st.saat, ad, tel };
+  st.kaydediliyor = true;
+  try{
+    await api.book(r);
+    telefonaBildir(r.berber, r);
+    lsSet("cb_bilgi", { ad, tel });
+    lsSet("cb_benim", [...lsGet("cb_benim", []), { berber:r.berber, ad:berberAd(r.berber), tarih:r.tarih, saat:r.saat }]);
+    $("#tamamMetin").innerHTML = `<b>${esc(berberAd(r.berber))}</b> seni ${esc(uzunTarih(r.tarih))}, saat <b>${esc(r.saat)}</b>'da bekliyor.`;
+    ["#adimBerber","#adimGun","#adimSaat","#adimBilgi","#benim"].forEach(s => $(s).hidden = true);
+    $("#tamam").hidden = false; kaydir($("#tamam"));
+    sifirla();
+  }catch(e){
+    if (e.message === "dolu"){ formHata("Bu saat az önce doldu. Yukarıdan başka bir saat seç."); st.saat = null; renderSaatler(); }
+    else formHata("Randevu kaydedilemedi. İnternet bağlantını kontrol edip tekrar dene.");
+  }finally{ st.kaydediliyor = false; btn.disabled = false; btn.textContent = "Randevuyu onayla"; }
+};
+$("#yeniBtn").onclick = () => {
+  $("#tamam").hidden = true;
+  ["#adimBerber","#benim"].forEach(s => $(s).hidden = false);
+  renderBenim(); renderBerberler(); adimlar(); kaydir($("#randevu"));
+};
+
+/* =====================================================================
+   YÖNETİM
+   ===================================================================== */
+const pn = { email:null, yonetici:false, berberim:null, gorunen:null, yetkiler:[], list:[], ayar:null,
+  tarih:bugun(), kTarih:bugun(), fGunler:[], formHazir:false, ilk:true, temizlendi:false, unR:null, unA:null, unY:null };
+
+/* Giriş */
+if (api && api.demo){
+  $("#gAciklama").textContent = "Demo: hangi hesapla gireceğini seç.";
+  $("#gDemo").hidden = false;
+  $("#gBtn").innerHTML = "<span>Giriş yap</span>"; $("#gBtn").classList.remove("google");
+  const doldur = () => { $("#gDemoSec").innerHTML = api.demoHesaplar().map(h => `<option value="${esc(h.email)}">${esc(h.ad)}${h.yonetici ? " (yönetici)" : ""}</option>`).join(""); };
+  doldur(); berberDinleyiciler.add(doldur);
+}
+$("#gBtn").onclick = async () => {
+  sesHazirla();
+  const h = $("#gHata"); h.hidden = true; $("#gBtn").disabled = true;
+  try{ await api.login(api.demo ? $("#gDemoSec").value : undefined); }
+  catch(e){
+    if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request"){
+      console.error(e); h.textContent = "Giriş yapılamadı. Tekrar dene."; h.hidden = false;
+    }
+  }finally{ $("#gBtn").disabled = false; }
+};
+document.addEventListener("click", e => { if (e.target.closest("[data-cikis]")) api.logout(); });
+
+function ekran(ad){ ["giris","yetkisiz","pano"].forEach(x => $("#" + x).hidden = x !== ad); }
+
+async function oturum(email){
+  panelDurdur();
+  if (!email){ ekran("giris"); return; }
+  const r = await api.rol(email);
+  if (!r.yonetici && !r.berber){ $("#yEmail").textContent = email; ekran("yetkisiz"); return; }
+  Object.assign(pn, { email, yonetici:r.yonetici, berberim:r.berber });
+  ekran("pano");
+  $("#tabBerberBtn").hidden = !pn.yonetici;
+  $("#pSecWrap").hidden = !pn.yonetici;
+  if (pn.yonetici) pn.unY = api.watchYetkiler(y => { pn.yetkiler = y; renderBerberYonetim(); });
+  panelBerberleri();
+  swKaydet();
+}
+function panelDurdur(){
+  if (pn.unR) pn.unR(); if (pn.unA) pn.unA(); if (pn.unY) pn.unY();
+  Object.assign(pn, { unR:null, unA:null, unY:null, email:null, yonetici:false, berberim:null, gorunen:null, list:[], ayar:null });
+}
+function panelBerberleri(){
+  if (!pn.email) return;
+  // Görünen berberi belirle
+  let hedef = pn.gorunen && berberBul(pn.gorunen) ? pn.gorunen : (pn.berberim && berberBul(pn.berberim) ? pn.berberim : null);
+  if (!hedef && pn.yonetici && BERBERLER.length) hedef = BERBERLER[0].id;
+  if (pn.yonetici){
+    $("#pSec").innerHTML = BERBERLER.map(b => `<option value="${esc(b.id)}" ${b.id === hedef ? "selected" : ""}>${esc(b.ad)}${b.id === pn.berberim ? " (sen)" : ""}</option>`).join("");
+  }
+  const ben = pn.berberim ? berberBul(pn.berberim) : null;
+  $("#pAd").textContent = ben ? ben.ad : "Yönetici";
+  $("#pRol").textContent = pn.yonetici ? "Yönetici" : "Berber";
+  $("#tabloYok").hidden = !!hedef; $("#tabloVar").hidden = !hedef;
+  if (hedef !== pn.gorunen) berberGoster(hedef);
+  else { renderBildirimKodu(); }
+  renderBerberYonetim();
+}
+berberDinleyiciler.add(panelBerberleri);
+$("#pSec").onchange = e => berberGoster(e.target.value);
+
+function berberGoster(id){
+  if (pn.unR) pn.unR(); if (pn.unA) pn.unA();
+  Object.assign(pn, { gorunen:id, list:[], ayar:null, formHazir:false, ilk:true, temizlendi:false, unR:null, unA:null });
+  renderBildirimKodu();
+  if (!id){ $("#pTablo").innerHTML = ""; return; }
+  pn.unR = api.watchRandevular(id, list => {
+    if (!pn.ilk){
+      const eski = new Set(pn.list.map(r => r.id));
+      const yeni = list.filter(r => !eski.has(r.id));
+      if (yeni.length) yeniRandevu(yeni[0]);
+    }
+    pn.list = list; pn.ilk = false;
+    eskileriTemizle(); renderPanelGunler(); renderTablo(); renderKapat();
+  });
+  pn.unA = api.watchAyar(id, a => {
+    pn.ayar = a;
+    if (!pn.formHazir){ formDoldur(); pn.formHazir = true; }
+    renderTablo(); renderKapat();
+  });
+  renderPanelGunler(); renderTablo();
+}
+function eskileriTemizle(){
+  if (pn.temizlendi) return; pn.temizlendi = true;
+  const d = new Date(); d.setDate(d.getDate() - 30);
+  const sinir = tarihStr(d);
+  pn.list.filter(r => r.tarih < sinir).slice(0, 50).forEach(r => api.cancel(r.id).catch(() => {}));
+}
+
+/* Bildirimler */
+async function swKaydet(){ bildirimButonu(); }
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+
+/* Uygulama olarak yükleme (PWA) */
+let kurOlay = null, kurYuklendi = false;
+const uygulamaModu = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const iosMu = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function kurGoster(){ document.querySelectorAll(".kur").forEach(k => k.hidden = uygulamaModu() || kurYuklendi); }
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); kurOlay = e; kurGoster(); });
+window.addEventListener("appinstalled", () => { kurOlay = null; kurYuklendi = true; kurGoster(); toast("Uygulama yüklendi. Ana ekrandan açabilirsin."); });
+document.addEventListener("click", async e => {
+  const b = e.target.closest(".kurBtn"); if (!b) return;
+  const yardim = b.closest(".kur").querySelector(".kurYardim");
+  if (kurOlay){
+    kurOlay.prompt();
+    try{ const c = await kurOlay.userChoice; if (c.outcome === "accepted") kurOlay = null; }catch(err){}
+    return;
+  }
+  yardim.textContent = iosMu
+    ? "iPhone'da: Safari'de alttaki Paylaş tuşuna (yukarı oklu kare) bas, listeden \"Ana Ekrana Ekle\"yi seç, sonra \"Ekle\"ye dokun."
+    : "Tarayıcının sağ üstündeki menüye (⋮) bas, \"Uygulamayı yükle\" veya \"Ana ekrana ekle\"yi seç.";
+  yardim.hidden = !yardim.hidden;
+});
+kurGoster();
+function bildirimButonu(){
+  const b = $("#bildirimBtn");
+  if (!("Notification" in window)){ b.textContent = "Bu tarayıcı bildirim desteklemiyor"; b.disabled = true; return; }
+  if (Notification.permission === "granted"){ b.textContent = "Tarayıcı bildirimleri açık"; b.disabled = true; }
+  else if (Notification.permission === "denied"){ b.textContent = "Bildirim izni kapalı (tarayıcı ayarlarından aç)"; b.disabled = true; }
+  else { b.textContent = "Tarayıcı bildirimlerini aç"; b.disabled = false; }
+}
+$("#bildirimBtn").onclick = async () => {
+  sesHazirla();
+  try{ await Notification.requestPermission(); }catch(e){}
+  bildirimButonu();
+};
+async function yeniRandevu(r){
+  const baslik = "Yeni randevu", govde = `${r.ad}, ${uzunTarih(r.tarih)} saat ${r.saat}`;
+  toast(`${baslik}: ${govde}`); bip();
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  try{
+    const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
+    if (reg) await reg.showNotification(baslik, { body:govde, tag:"randevu-" + r.id, vibrate:[200,100,200] });
+    else new Notification(baslik, { body:govde });
+  }catch(e){}
+}
+function renderBildirimKodu(){
+  const b = pn.gorunen ? berberBul(pn.gorunen) : null;
+  $("#ntfyKod").textContent = b && b.bildirim ? b.bildirim : "—";
+}
+$("#kodKopya").onclick = async () => {
+  const k = $("#ntfyKod").textContent; if (k === "—") return;
+  try{ await navigator.clipboard.writeText(k); toast("Kod kopyalandı."); }catch(e){ toast("Kopyalanamadı, kodu elle yaz."); }
+};
+
+/* Sekmeler */
+$("#tabs").addEventListener("click", e => {
+  const b = e.target.closest("[data-tab]"); if (!b) return;
+  document.querySelectorAll("#tabs button").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); });
+  $("#tabTablo").hidden = b.dataset.tab !== "tablo";
+  $("#tabAyar").hidden = b.dataset.tab !== "ayar";
+  $("#tabBerber").hidden = b.dataset.tab !== "berber";
+});
+
+/* Günlük tablo */
+function renderPanelGunler(){
+  $("#pGunler").innerHTML = gunButonlari(pn.tarih, "data-pgun", t => pn.list.filter(r => r.tarih === t).length);
+}
+function renderTablo(){
+  if (!pn.gorunen) return;
+  const t = pn.tarih;
+  const gun = pn.list.filter(r => r.tarih === t);
+  $("#pOzet").textContent = `${uzunTarih(t)}: ${gun.length ? gun.length + " randevu" : "randevu yok"}`;
+  if (!pn.ayar){ $("#pTablo").innerHTML = '<p class="muted">Yükleniyor…</p>'; return; }
+  const sadece = $("#sadeceDolu").checked;
+  const kap = (pn.ayar.kapali || {})[t] || [];
+  const tumKapali = kap.includes("*") || !calisiyor(pn.ayar, t);
+  const saatler = new Set(gun.map(r => r.saat));
+  if (!sadece && !tumKapali) tumSlotlar(pn.ayar).forEach(s => saatler.add(s));
+  const sirali = [...saatler].sort();
+  if (!sirali.length){
+    $("#pTablo").innerHTML = `<div class="empty">${tumKapali ? "Bu gün kapalı." : "Bu gün için randevu yok."}</div>`;
+    return;
+  }
+  const satir = s => {
+    const r = gun.find(x => x.saat === s);
+    if (r) return `<tr class="dolu"><td class="t">${esc(s)}</td>
+      <td class="musteri"><b>${esc(r.ad)}</b><a href="tel:${esc(r.tel)}">${esc(telGoster(r.tel))}</a></td>
+      <td class="acts"><a class="ic" href="https://wa.me/9${esc(r.tel)}" target="_blank" rel="noopener">WhatsApp</a><button class="ic x" data-iptal="${esc(r.id)}">İptal</button></td></tr>`;
+    if (kap.includes(s)) return `<tr><td class="t">${esc(s)}</td><td class="kap" colspan="2">Kapalı</td></tr>`;
+    return `<tr><td class="t">${esc(s)}</td><td class="bos" colspan="2">Boş</td></tr>`;
+  };
+  $("#pTablo").innerHTML = `<table class="tablo"><thead><tr><th>Saat</th><th>Müşteri</th><th><span class="sr">İşlem</span></th></tr></thead>
+    <tbody>${sirali.map(satir).join("")}</tbody></table>`;
+}
+$("#sadeceDolu").onchange = renderTablo;
+$("#pGunler").addEventListener("click", e => {
+  const g = e.target.closest("[data-pgun]"); if (!g) return;
+  pn.tarih = g.dataset.pgun; renderPanelGunler(); renderTablo();
+});
+$("#pTablo").addEventListener("click", async e => {
+  const b = e.target.closest("[data-iptal]"); if (!b) return;
+  if (!b.classList.contains("onay")){
+    b.classList.add("onay"); b.textContent = "Emin misin?";
+    setTimeout(() => { if (b.isConnected){ b.classList.remove("onay"); b.textContent = "İptal"; } }, 3500);
+    return;
+  }
+  b.disabled = true;
+  try{ await api.cancel(b.dataset.iptal); toast("Randevu iptal edildi."); }
+  catch(err){ b.disabled = false; toast("İptal edilemedi. Tekrar dene."); }
+});
+
+/* Saatler */
+const WD_SIRA = [1,2,3,4,5,6,0];
+function formDoldur(){
+  const a = pn.ayar; pn.fGunler = [...a.gunler];
+  $("#mBas").value = a.bas; $("#mBit").value = a.bit; $("#mSure").value = String(a.sure);
+  renderWd();
+}
+function renderWd(){
+  $("#mGunler").innerHTML = WD_SIRA.map(d => `<button class="wd" data-wd="${d}" aria-pressed="${pn.fGunler.includes(d)}">${GUN_KISA[d]}</button>`).join("");
+}
+$("#mGunler").addEventListener("click", e => {
+  const b = e.target.closest("[data-wd]"); if (!b) return;
+  const d = Number(b.dataset.wd);
+  pn.fGunler = pn.fGunler.includes(d) ? pn.fGunler.filter(x => x !== d) : [...pn.fGunler, d];
+  renderWd();
+});
+$("#mKaydet").onclick = async () => {
+  if (!pn.ayar) return;
+  const bas = $("#mBas").value, bit = $("#mBit").value, sure = Number($("#mSure").value);
+  if (!pn.fGunler.length) return toast("En az bir çalışma günü seç.");
+  if (!bas || !bit || dk(bit) - dk(bas) < sure) return toast("Kapanış saati açılıştan sonra olmalı.");
+  const btn = $("#mKaydet"); btn.disabled = true;
+  try{ await api.saveAyar(pn.gorunen, temizAyar({ ...pn.ayar, gunler:pn.fGunler, bas, bit, sure })); toast("Saatler kaydedildi."); }
+  catch(e){ toast("Kaydedilemedi. Tekrar dene."); }
+  finally{ btn.disabled = false; }
+};
+function renderKapat(){
+  if (!pn.ayar) return;
+  $("#kGunler").innerHTML = gunButonlari(pn.kTarih, "data-kgun");
+  const t = pn.kTarih, kap = (pn.ayar.kapali || {})[t] || [];
+  const calisir = calisiyor(pn.ayar, t), tum = kap.includes("*");
+  const kTum = $("#kTum");
+  kTum.hidden = !calisir;
+  kTum.textContent = tum ? "Bu günü tekrar aç" : "Bu günün tamamını kapat";
+  const not = m => `<p class="muted" style="grid-column:1/-1;margin:0">${m}</p>`;
+  if (!calisir){ $("#kSaatler").innerHTML = not("Bu gün çalışma günü değil. Yukarıdan günleri değiştirebilirsin."); return; }
+  if (tum){ $("#kSaatler").innerHTML = not("Bu gün tamamen kapalı."); return; }
+  const dolu = pn.list.filter(r => r.tarih === t).map(r => r.saat);
+  const list = gecmisFiltre(t, tumSlotlar(pn.ayar));
+  $("#kSaatler").innerHTML = list.length ? list.map(s => dolu.includes(s)
+    ? `<button class="slot" disabled aria-label="${s} dolu">${s}</button>`
+    : `<button class="slot${kap.includes(s) ? " kapali" : ""}" data-ksaat="${s}" aria-pressed="${kap.includes(s)}">${s}</button>`
+  ).join("") : not("Bugün için kalan saat yok.");
+}
+async function kapaliKaydet(t, yeni){
+  const k = { ...(pn.ayar.kapali || {}) };
+  if (yeni.length) k[t] = yeni; else delete k[t];
+  try{ await api.saveAyar(pn.gorunen, temizAyar({ ...pn.ayar, kapali:k })); }
+  catch(e){ toast("Kaydedilemedi. Tekrar dene."); }
+}
+$("#kGunler").addEventListener("click", e => {
+  const g = e.target.closest("[data-kgun]"); if (!g) return;
+  pn.kTarih = g.dataset.kgun; renderKapat();
+});
+$("#kTum").onclick = () => {
+  const t = pn.kTarih, kap = (pn.ayar.kapali || {})[t] || [];
+  kapaliKaydet(t, kap.includes("*") ? [] : ["*"]);
+};
+$("#kSaatler").addEventListener("click", e => {
+  const b = e.target.closest("[data-ksaat]"); if (!b) return;
+  const t = pn.kTarih, s = b.dataset.ksaat, kap = new Set((pn.ayar.kapali || {})[t] || []);
+  kap.has(s) ? kap.delete(s) : kap.add(s);
+  kapaliKaydet(t, [...kap]);
+});
+
+/* Berberler (yönetici) */
+let duzenlenen = null;
+const berberMail = id => (pn.yetkiler.find(y => y.berber === id) || {}).email || "";
+function renderBerberYonetim(){
+  if (!pn.yonetici) return;
+  $("#bListe").innerHTML = BERBERLER.length ? BERBERLER.map(b => {
+    const mail = berberMail(b.id);
+    if (duzenlenen === b.id) return `<div class="brow">
+      <span class="mono">${esc(harf(b.ad))}</span><div><b>${esc(b.ad)}</b><span>${esc(mail)}</span></div><span></span>
+      <div class="duzen">
+        <label>Adı<input data-dad value="${esc(b.ad)}" maxlength="30"></label>
+        <label>Gmail adresi<input data-dmail type="email" value="${esc(mail)}"></label>
+        <div class="row2"><button class="btn ghost sm" data-vazgec>Vazgeç</button><button class="btn sm" data-kaydet="${esc(b.id)}">Kaydet</button></div>
+      </div></div>`;
+    return `<div class="brow">
+      <span class="mono">${esc(harf(b.ad))}</span>
+      <div><b>${esc(b.ad)}</b><span>${esc(mail || "Gmail eklenmemiş")}</span></div>
+      <div><button class="ic" data-duzenle="${esc(b.id)}">Düzenle</button><button class="ic x" data-bsil="${esc(b.id)}">Sil</button></div>
+    </div>`;
+  }).join("") : '<div class="empty">Henüz berber yok.</div>';
+}
+$("#bEkle").onclick = async () => {
+  const ad = $("#bAd").value.trim().replace(/\s+/g, " ");
+  const mail = $("#bMail").value.trim().toLowerCase();
+  const h = $("#bHata"), hata = m => { h.textContent = m; h.hidden = !m; };
+  if (ad.length < 2) return hata("Berberin adını yaz.");
+  if (!mailGecerli(mail)) return hata("Geçerli bir Gmail adresi yaz.");
+  if (pn.yetkiler.some(y => y.email === mail && berberBul(y.berber))) return hata("Bu Gmail başka bir berbere ekli.");
+  hata(""); $("#bEkle").disabled = true;
+  try{ await api.berberEkle(ad, mail); $("#bAd").value = ""; $("#bMail").value = ""; toast(`${ad} eklendi.`); }
+  catch(e){ console.error(e); hata("Eklenemedi. Tekrar dene."); }
+  finally{ $("#bEkle").disabled = false; }
+};
+$("#bListe").addEventListener("click", async e => {
+  const du = e.target.closest("[data-duzenle]"); if (du){ duzenlenen = du.dataset.duzenle; renderBerberYonetim(); return; }
+  if (e.target.closest("[data-vazgec]")){ duzenlenen = null; renderBerberYonetim(); return; }
+  const k = e.target.closest("[data-kaydet]");
+  if (k){
+    const kutu = k.closest(".duzen"), id = k.dataset.kaydet;
+    const ad = kutu.querySelector("[data-dad]").value.trim().replace(/\s+/g, " ");
+    const mail = kutu.querySelector("[data-dmail]").value.trim().toLowerCase();
+    if (ad.length < 2) return toast("Berberin adını yaz.");
+    if (!mailGecerli(mail)) return toast("Geçerli bir Gmail adresi yaz.");
+    if (pn.yetkiler.some(y => y.email === mail && y.berber !== id && berberBul(y.berber))) return toast("Bu Gmail başka bir berbere ekli.");
+    k.disabled = true;
+    try{ await api.berberGuncelle(id, ad, berberMail(id), mail); duzenlenen = null; toast("Kaydedildi."); renderBerberYonetim(); }
+    catch(err){ console.error(err); k.disabled = false; toast("Kaydedilemedi. Tekrar dene."); }
+    return;
+  }
+  const s = e.target.closest("[data-bsil]");
+  if (s){
+    if (!s.classList.contains("onay")){
+      s.classList.add("onay"); s.textContent = "Emin misin?";
+      setTimeout(() => { if (s.isConnected){ s.classList.remove("onay"); s.textContent = "Sil"; } }, 3500);
+      return;
+    }
+    s.disabled = true;
+    const id = s.dataset.bsil;
+    try{ await api.berberSil(id, berberMail(id)); toast("Berber silindi."); }
+    catch(err){ console.error(err); s.disabled = false; toast("Silinemedi. Tekrar dene."); }
+  }
+});
+
+/* =====================================================================
+   SAYFA YÖNLENDİRME
+   ===================================================================== */
+function route(){
+  const y = location.hash === "#yonetim";
+  $("#musteri").hidden = y; $("#yonetim").hidden = !y;
+  document.title = y ? "Cafer Barber · Yönetim" : "Cafer Barber · Randevu";
+  $("#gecMusteri").classList.toggle("on", !y); $("#gecYonetim").classList.toggle("on", y);
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+if (api) api.onAuth(email => oturum(email));
+</script>
+</body>
+</html>
