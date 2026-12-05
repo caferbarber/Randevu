@@ -15,12 +15,47 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+/* Tema: sayfa açılırken renk/desen hemen uygulanır (göz kırpmasın) */
+window.cbMakas = function(c){
+  var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='132' height='132' viewBox='0 0 132 132'><g fill='none' stroke='"+c+"' stroke-opacity='.13' stroke-width='1.5' stroke-linecap='round'>"
+    + "<circle cx='20' cy='48' r='5'/><circle cx='34' cy='48' r='5'/><path d='M23 44 L40 18 M31 44 L14 18'/>"
+    + "<g transform='rotate(-35 96 96)'><rect x='76' y='88' width='40' height='6' rx='2'/><path d='M80 94v9M85 94v9M90 94v9M95 94v9M100 94v9M105 94v9M110 94v9'/></g>"
+    + "<path d='M102 22 l5 5 M107 22 l-5 5' stroke-opacity='.09'/><path d='M30 104 l4 4 M34 104 l-4 4' stroke-opacity='.09'/></g></svg>";
+  return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+};
+(function(){ try{
+  var t = JSON.parse(localStorage.getItem("cb_tema") || "{}"), h = document.documentElement;
+  if (t.renk) h.dataset.renk = t.renk;
+  if (t.desen) h.dataset.desen = t.desen;
+  h.style.setProperty("--makas-img", cbMakas(t.renk === "siyah" ? "#FFFFFF" : "#C9A86A"));
+}catch(e){} })();
+</script>
 <style>
 :root{
   --bg:#0F1A17; --bg2:#13211D; --card:#172823; --card2:#1D332C; --line:#2A3E37; --line2:#3A5249;
   --gold:#C9A86A; --gold2:#E3CB97; --ivory:#EEE6D5; --muted:#95A59D; --ox:#7E2A32; --ox2:#A33F4A;
   --serif:"Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
   --sans:"Jost", "Futura", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --on:#1A140A; --on2:#4a3b1c; --err:#f2b2ba; --soft:#5f7269; --kapc:#c98b93; --xtxt:#f0bcc3; --ph:#6d8178;
+  --dolu:rgba(201,168,106,.06); --golge:rgba(0,0,0,.45); --makas-img:none;
+}
+/* Renk: Siyah & Beyaz */
+html[data-renk="siyah"]{
+  --bg:#000000; --bg2:#0D0D0D; --card:#141414; --card2:#1C1C1C; --line:#2A2A2A; --line2:#3B3B3B;
+  --gold:#F2F2F2; --gold2:#FFFFFF; --ivory:#F2F2F2; --muted:#9C9C9C; --ox:#5A1D23; --ox2:#B23A48;
+  --on:#000000; --on2:#3A3A3A; --soft:#5E5E5E; --ph:#6B6B6B; --dolu:rgba(255,255,255,.05);
+}
+/* Renk: Beyaz & Krem */
+html[data-renk="krem"]{
+  --bg:#F6F0E4; --bg2:#FFFDF8; --card:#FFFFFF; --card2:#FBF5EA; --line:#E6DCC8; --line2:#D5C6AA;
+  --gold:#2B2119; --gold2:#7A5A2E; --ivory:#231B14; --muted:#7D7060; --ox:#8E2A35; --ox2:#A33F4A;
+  --on:#FBF5EA; --on2:#E3D6BE; --err:#A12B38; --soft:#B3A58C; --kapc:#A33F4A; --xtxt:#A33F4A; --ph:#A89A84;
+  --dolu:rgba(122,90,46,.07); --golge:rgba(60,40,20,.2);
+}
+/* Krem temada logo alanı koyu bir tabela gibi kalır */
+html[data-renk="krem"] .hero, html[data-renk="krem"] .dp{
+  --bg:#17120D; --ivory:#F3EDE2; --muted:#B9AE9E; --gold:#C9A86A; --gold2:#E3CB97; --on:#1A140A;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -37,11 +72,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 /* ---------- Hero ---------- */
 .hero{min-height:92svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-  padding:calc(40px + env(safe-area-inset-top,0px)) 20px 64px;position:relative;overflow:hidden;
-  background:
+  padding:calc(40px + env(safe-area-inset-top,0px)) 20px 64px;position:relative;overflow:hidden;background:var(--bg);color:var(--ivory);isolation:isolate}
+/* ---------- Desenler ---------- */
+.hero::before,.hero::after,.dp::before,.dp::after{content:"";position:absolute;left:0;right:0;pointer-events:none;z-index:-1}
+.dp{isolation:isolate}
+html:not([data-desen]) .hero, html[data-desen="panel"] .hero, .dp.d-panel{background:
     radial-gradient(120% 70% at 50% 38%, transparent 0 40%, rgba(0,0,0,.55) 100%),
     repeating-linear-gradient(90deg, rgba(238,230,213,.035) 0 1px, transparent 1px 3px, rgba(0,0,0,.18) 3px 4px, transparent 4px 22px),
     var(--bg)}
+html[data-desen="direk"] .hero, .dp.d-direk{background:
+    radial-gradient(120% 70% at 50% 40%, transparent 0 45%, rgba(0,0,0,.5) 100%),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.022) 0 16px, transparent 16px 32px), var(--bg)}
+html[data-desen="direk"] .hero::before, html[data-desen="direk"] .hero::after, .dp.d-direk::before, .dp.d-direk::after{height:12px;
+  background:repeating-linear-gradient(-45deg,#A33F4A 0 10px,#EEE6D5 10px 20px,#26407A 20px 30px,#EEE6D5 30px 40px)}
+html[data-desen="direk"] .hero::before, .dp.d-direk::before{top:0}
+html[data-desen="direk"] .hero::after, .dp.d-direk::after{bottom:0}
+.dp.d-direk::before,.dp.d-direk::after{height:6px;background-size:auto}
+html[data-desen="dama"] .hero, .dp.d-dama{background:radial-gradient(120% 70% at 50% 35%, transparent 0 40%, rgba(0,0,0,.5) 100%), var(--bg)}
+html[data-desen="dama"] .hero::after, .dp.d-dama::after{bottom:0;height:150px;opacity:.13;
+  background:repeating-conic-gradient(var(--ivory) 0 25%, transparent 0 50%) 0 0/34px 34px;
+  -webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent)}
+.dp.d-dama::after{height:60%;background-size:14px 14px}
+html[data-desen="makas"] .hero, .dp.d-makas{background:radial-gradient(120% 70% at 50% 38%, transparent 0 40%, rgba(0,0,0,.55) 100%), var(--makas-img) 0 0/132px 132px repeat, var(--bg)}
+.dp.d-makas{background-size:auto,66px 66px,auto}
+html[data-desen="sade"] .hero, .dp.d-sade{background:radial-gradient(120% 70% at 50% 38%, transparent 0 45%, rgba(0,0,0,.45) 100%), var(--bg)}
 .hero .amblem{width:min(46vw,190px);height:auto;display:block;margin-bottom:26px}
 .mark{margin:0;font-weight:400}
 .mark .ad{display:block;font-family:var(--serif);font-size:clamp(68px,22vw,124px);line-height:.9;font-weight:500;letter-spacing:-.01em;color:var(--ivory)}
@@ -57,13 +111,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 /* ---------- Buttons ---------- */
 .btn{appearance:none;border:1px solid var(--gold);border-radius:2px;font:500 16px/1 var(--sans);letter-spacing:.08em;
-  padding:18px 40px;min-height:56px;cursor:pointer;background:var(--gold);color:#1A140A}
+  padding:18px 40px;min-height:56px;cursor:pointer;background:var(--gold);color:var(--on)}
 .btn:active{transform:translateY(1px)}
 .btn[disabled]{opacity:.5;cursor:default}
 .btn.wide{width:100%}
 .btn.ghost{background:transparent;color:var(--gold2)}
 .btn.sm{padding:11px 18px;min-height:44px;font-size:14.5px;letter-spacing:.04em}
-.btn.google{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--ivory);border-color:var(--ivory);color:#1b1b1b;letter-spacing:.02em}
+.btn.google{display:flex;align-items:center;justify-content:center;gap:12px;background:#FFFFFF;border-color:#D7D7D7;color:#1F1F1F;letter-spacing:.02em}
 
 /* ---------- Steps ---------- */
 .step{padding:34px 0;border-top:1px solid var(--line)}
@@ -78,29 +132,32 @@ h3{font-family:var(--serif);font-weight:500;font-size:21px;margin:0 0 14px}
   box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px rgba(201,168,106,.45);
   font:italic 500 30px/1 var(--serif);color:var(--gold2)}
 .berber.sel .mono{box-shadow:inset 0 0 0 4px var(--card2),inset 0 0 0 5px rgba(201,168,106,.6)}
+.berber[style].sel{border-color:var(--b);box-shadow:inset 0 0 0 1px var(--b)}
+.mono.renkli{background:var(--b);border:2px solid var(--b);color:var(--bt);font-style:normal;box-shadow:inset 0 0 0 3px var(--card)}
+.berber.sel .mono.renkli,.renk-on .mono.renkli{box-shadow:inset 0 0 0 3px var(--card2)}
 .days{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .day{flex:0 0 64px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:0;padding:10px 0;
   border-radius:4px;background:var(--card);border:1px solid var(--line);color:var(--ivory);cursor:pointer;position:relative}
 .day small{font-size:12.5px;color:var(--muted)}
 .day b{font:500 23px/1.25 var(--serif)}
-.day.sel{background:var(--gold);border-color:var(--gold);color:#1A140A}
-.day.sel small{color:#4a3b1c}
+.day.sel{background:var(--gold);border-color:var(--gold);color:var(--on)}
+.day.sel small{color:var(--on2)}
 .day[disabled]{opacity:.3;cursor:default}
 .day .say{position:absolute;top:-8px;right:-5px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;
   background:var(--ox2);color:#fff;font:600 12px/22px var(--sans)}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
 .slot{padding:13px 0;border-radius:3px;background:var(--card);border:1px solid var(--line);color:var(--ivory);
   font:500 16px var(--sans);font-variant-numeric:tabular-nums;cursor:pointer}
-.slot.sel{background:var(--gold);border-color:var(--gold);color:#1A140A}
+.slot.sel{background:var(--gold);border-color:var(--gold);color:var(--on)}
 .slot[disabled]{opacity:.32;text-decoration:line-through;cursor:default}
 .slot.kapali{background:var(--ox);border-color:var(--ox2);text-decoration:line-through}
 .legend{margin:14px 0 0;font-size:14px;color:var(--muted)}
 label{display:block;font-weight:500;font-size:15px;margin:0 0 16px;color:var(--ivory)}
 input,select{display:block;width:100%;margin-top:7px;padding:14px;border-radius:3px;border:1px solid var(--line2);
   background:var(--bg2);color:var(--ivory);font:16px var(--sans);min-height:52px}
-input::placeholder{color:#6d8178}
+input::placeholder{color:var(--ph)}
 .ozet{border:1px solid var(--line2);border-left:3px solid var(--gold);padding:14px 16px;margin:0 0 20px;background:var(--card)}
-.err{color:#f2b2ba;margin:-6px 0 14px;font-size:15px}
+.err{color:var(--err);margin:-6px 0 14px;font-size:15px}
 .done{text-align:center}
 .done .ok{width:72px;height:72px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold2);font-size:32px}
 .benim{border:1px solid var(--gold);padding:16px 18px;margin:28px 0 0;background:var(--card)}
@@ -112,12 +169,12 @@ input::placeholder{color:#6d8178}
 /* ---------- Yönetim ---------- */
 .card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px 20px;margin:0 0 16px}
 .login{margin-top:calc(48px + env(safe-area-inset-top,0px));text-align:center}
-.login .amblem{width:110px;margin:0 auto 14px;display:block}
+.login .amblem{width:96px;height:96px;margin:0 auto 14px;display:block;border-radius:22px;box-shadow:0 8px 24px var(--golge)}
 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:calc(26px + env(safe-area-inset-top,0px)) 0 18px;border-bottom:1px solid var(--line);margin-bottom:18px}
 .top h2{margin:0;font-size:28px}
 .secim{margin:0 0 16px}
 .tabs{display:flex;border-bottom:1px solid var(--line);margin:0 0 20px}
-.tabs button{flex:1;border:0;background:transparent;color:var(--muted);font:500 15.5px var(--sans);padding:12px 4px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--muted);font:500 14.5px var(--sans);padding:12px 2px;white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs button.on{color:var(--gold2);border-bottom-color:var(--gold)}
 .ust{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 12px}
 .ust p{margin:0;font-family:var(--serif);font-size:19px}
@@ -131,18 +188,18 @@ input::placeholder{color:#6d8178}
 .tablo .musteri b{display:block;font-weight:500;font-size:16.5px}
 .tablo .musteri a{color:var(--muted);text-decoration:none;font-size:14.5px;white-space:nowrap}
 .tablo .acts .ic{display:flex;width:100%;margin:3px 0}
-.tablo tr.dolu{background:rgba(201,168,106,.06)}
-.tablo .bos{color:#5f7269}
-.tablo .kap{color:#c98b93;font-size:14.5px}
+.tablo tr.dolu{background:var(--dolu)}
+.tablo .bos{color:var(--soft)}
+.tablo .kap{color:var(--kapc);font-size:14.5px}
 .tablo .acts{text-align:right;white-space:nowrap;width:1%}
 .ic{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 11px;border-radius:2px;
   border:1px solid var(--line2);background:transparent;color:var(--ivory);font:500 13.5px var(--sans);text-decoration:none;cursor:pointer;margin-left:4px}
-.ic.x{border-color:var(--ox2);color:#f0bcc3}
+.ic.x{border-color:var(--ox2);color:var(--xtxt)}
 .ic.x.onay{background:var(--ox2);color:#fff}
 .empty{padding:28px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line2)}
 .weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0 0 18px}
 .wd{padding:11px 0;border-radius:3px;border:1px solid var(--line2);background:transparent;color:var(--muted);font:500 14px var(--sans);cursor:pointer}
-.wd[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1A140A}
+.wd[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--on)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #kTum{margin:4px 0 14px}
 .kod{display:flex;gap:8px;align-items:stretch;margin:10px 0 0}
@@ -157,8 +214,8 @@ input::placeholder{color:#6d8178}
 .duzen{grid-column:1/-1;padding-top:4px}
 
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,calc(100% + 60px));visibility:hidden;
-  background:var(--ivory);color:#15201c;padding:13px 22px;border-radius:2px;font-weight:500;max-width:92vw;
-  box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .25s ease,visibility .25s;z-index:20;text-align:center}
+  background:var(--ivory);color:var(--bg);padding:13px 22px;border-radius:2px;font-weight:500;max-width:92vw;
+  box-shadow:0 10px 30px var(--golge);transition:transform .25s ease,visibility .25s;z-index:20;text-align:center}
 .toast.show{transform:translate(-50%,0);visibility:visible}
 .demo{position:sticky;top:0;z-index:15;background:var(--ox);color:#fff;text-align:center;font-size:13.5px;
   padding:calc(7px + env(safe-area-inset-top,0px)) 12px 7px}
@@ -172,6 +229,38 @@ input::placeholder{color:#6d8178}
 .kur span{display:block;color:var(--muted);font-size:14px}
 .kurYardim{grid-column:1/-1;margin:2px 0 0;font-size:15px;color:var(--ivory)}
 .giris-kur{margin:22px 0 0}
+/* Üst bildirim */
+.ustb{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translate(-50%,calc(-100% - 30px));visibility:hidden;
+  width:min(94vw,520px);display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;cursor:pointer;
+  background:var(--card2);color:var(--ivory);border:1px solid var(--gold);border-radius:16px;padding:12px 12px 12px 12px;
+  box-shadow:0 16px 44px var(--golge);z-index:40;transition:transform .4s cubic-bezier(.2,.9,.3,1.15),visibility .4s}
+.ustb.show{transform:translate(-50%,0);visibility:visible}
+.ustb img{width:42px;height:42px;border-radius:10px;display:block}
+.ustb b{display:block;font-weight:600;font-size:15.5px}
+.ustb span{display:block;color:var(--muted);font-size:14.5px;line-height:1.35}
+/* Giriş */
+.login form{text-align:left;margin:0}
+.ayrac{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px;margin:22px 0 18px}
+.ayrac::before,.ayrac::after{content:"";flex:1;height:1px;background:var(--line2)}
+.link{appearance:none;background:none;border:0;padding:6px 0;color:var(--gold2);font:500 15px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.linkler{display:flex;flex-direction:column;align-items:center;gap:2px;margin:12px 0 0}
+.bilgi{margin:12px 0 0;font-size:15px;color:var(--ivory);text-align:center}
+/* Renk ve görünüm seçimi */
+.renkler{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:10px;margin:4px 0 16px}
+.sw{aspect-ratio:1;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line2);background:var(--c);cursor:pointer;min-height:44px}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ivory)}
+.ozelRenk{display:flex;align-items:center;gap:12px;font-weight:400;color:var(--muted);margin:0 0 16px}
+.ozelRenk input{width:56px;height:44px;min-height:0;padding:2px;margin:0;cursor:pointer}
+.onizle{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);background:var(--card2)}
+.onizle .mono{width:52px;height:52px;font-size:24px}
+.secenek{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.opt{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--line2);background:var(--card);color:var(--ivory);
+  font:500 15px var(--sans);text-align:left;cursor:pointer;border-radius:4px}
+.opt[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.opt small{color:var(--muted);font-weight:400;font-size:13px;line-height:1.35}
+.palet{display:flex;height:46px;border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.palet i{flex:1}
+.dp{display:block;position:relative;overflow:hidden;height:72px;border-radius:3px;border:1px solid var(--line)}
 .fatal{background:var(--ox);color:#fff;padding:14px;text-align:center;margin:0}
 </style>
 </head>
@@ -229,9 +318,9 @@ input::placeholder{color:#6d8178}
 <div id="yonetim" hidden>
   <div class="wrap">
     <div id="giris" class="card login">
-      <div data-amblem="giris"></div>
+      <img class="amblem" src="icon-192.png" alt="" width="96" height="96">
       <h2>Yönetim</h2>
-      <p class="muted" id="gAciklama">Gmail hesabınla giriş yap.</p>
+      <p class="muted" id="gAciklama">Gmail kullanıyorsan Google ile, iCloud veya başka bir e-posta kullanıyorsan e-posta ve şifreyle gir.</p>
       <div id="gDemo" hidden>
         <label style="text-align:left">Kim olarak gireceksin?<select id="gDemoSec"></select></label>
       </div>
@@ -239,7 +328,20 @@ input::placeholder{color:#6d8178}
         <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.2 5.6c4.2-3.9 7.1-9.6 7.1-17.1z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.2-5.6c-2 1.4-4.7 2.3-8.7 2.3-6.3 0-11.7-4-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>
         <span>Google ile giriş yap</span>
       </button>
+      <div id="ePostaAlan">
+        <div class="ayrac">veya e-posta ile</div>
+        <form id="eForm" novalidate>
+          <label>E-posta<input id="eMail" type="email" inputmode="email" autocomplete="username" placeholder="ornek@icloud.com"></label>
+          <label>Şifre<input id="eSifre" type="password" autocomplete="current-password" placeholder="En az 6 karakter"></label>
+          <button class="btn wide" id="eBtn" type="submit">Giriş yap</button>
+        </form>
+        <div class="linkler">
+          <button type="button" class="link" id="eMod">İlk kez mi giriyorsun? Şifre oluştur</button>
+          <button type="button" class="link" id="eUnut">Şifremi unuttum</button>
+        </div>
+      </div>
       <p class="err" id="gHata" hidden style="margin:14px 0 0"></p>
+      <p class="bilgi" id="gBilgi" hidden></p>
       <div class="giris-kur"><div class="kur" hidden>
         <img src="icon-192.png" alt="" width="52" height="52">
         <div><b>Uygulamayı telefona yükle</b><span>Ana ekrandan tek dokunuşla aç.</span></div>
@@ -248,9 +350,20 @@ input::placeholder{color:#6d8178}
       </div></div>
     </div>
 
+    <div id="dogrula" class="card login" hidden>
+      <h2>E-postanı doğrula</h2>
+      <p class="muted"><b id="dMail"></b> adresine bir doğrulama linki gönderdik. Linke dokun, sonra buraya dönüp aşağıdaki tuşa bas. Mail gelmediyse Gereksiz (Spam) klasörüne bak.</p>
+      <button class="btn wide" id="dTamam">Doğruladım</button>
+      <p class="err" id="dHata" hidden style="margin:12px 0 0"></p>
+      <div class="linkler">
+        <button type="button" class="link" id="dTekrar">Linki tekrar gönder</button>
+        <button type="button" class="link" data-cikis>Çıkış</button>
+      </div>
+    </div>
+
     <div id="yetkisiz" class="card login" hidden>
       <h2>Yetki yok</h2>
-      <p class="muted"><span id="yEmail"></span> hesabı henüz eklenmemiş. Yöneticiden seni bu Gmail ile eklemesini iste.</p>
+      <p class="muted"><span id="yEmail"></span> hesabı henüz eklenmemiş. Yöneticiden seni bu e-postayla eklemesini iste.</p>
       <button class="btn ghost wide" data-cikis>Başka hesapla gir</button>
     </div>
 
@@ -267,9 +380,10 @@ input::placeholder{color:#6d8178}
       </div>
       <label class="secim" id="pSecWrap" hidden>Görüntülenen berber<select id="pSec"></select></label>
       <div class="tabs" role="tablist" id="tabs">
-        <button role="tab" data-tab="tablo" class="on" aria-selected="true">Günlük tablo</button>
-        <button role="tab" data-tab="ayar" aria-selected="false">Saatler</button>
+        <button role="tab" data-tab="tablo" class="on" aria-selected="true">Randevular</button>
+        <button role="tab" data-tab="ayar" aria-selected="false">Ayarlar</button>
         <button role="tab" data-tab="berber" aria-selected="false" hidden id="tabBerberBtn">Berberler</button>
+        <button role="tab" data-tab="gorunum" aria-selected="false" hidden id="tabGorunumBtn">Görünüm</button>
       </div>
 
       <!-- Günlük tablo -->
@@ -287,6 +401,13 @@ input::placeholder{color:#6d8178}
 
       <!-- Saatler / bildirim -->
       <section id="tabAyar" hidden>
+        <div class="card">
+          <h3>Menüdeki rengin</h3>
+          <p class="small muted" style="margin:-6px 0 14px">Müşteriler berberini seçerken senin kartını bu renkte görür.</p>
+          <div class="renkler" id="bRenkler"></div>
+          <label class="ozelRenk"><input type="color" id="bOzelRenk" value="#B8913F"> Başka bir renk seç</label>
+          <div class="onizle renk-on" id="bOnizle"></div>
+        </div>
         <div class="card">
           <h3>Randevu bildirimi</h3>
           <p class="small muted" style="margin:-4px 0 12px">Telefon kilitliyken de bildirim gelmesi için:</p>
@@ -328,14 +449,27 @@ input::placeholder{color:#6d8178}
         <div class="card">
           <h3>Berber ekle</h3>
           <label>Adı<input id="bAd" maxlength="30" placeholder="Örn. Mehmet"></label>
-          <label>Gmail adresi<input id="bMail" type="email" inputmode="email" autocomplete="off" placeholder="ornek@gmail.com"></label>
+          <label>E-posta (Gmail veya iCloud)<input id="bMail" type="email" inputmode="email" autocomplete="off" placeholder="ornek@icloud.com"></label>
           <p class="err" id="bHata" hidden></p>
           <button class="btn wide" id="bEkle">Berberi ekle</button>
-          <p class="small muted" style="margin:12px 0 0">Eklediğin berber bu sayfaya kendi Gmail'iyle girer ve sadece kendi randevularını görür.</p>
+          <p class="small muted" style="margin:12px 0 0">Gmail kullanan berber "Google ile giriş yap"a basar. iCloud veya başka e-posta kullanan berber ilk girişte "Şifre oluştur"a basıp kendi şifresini belirler. Herkes sadece kendi randevularını görür.</p>
         </div>
         <div class="card">
           <h3>Berberler</h3>
           <div id="bListe"></div>
+        </div>
+      </section>
+
+      <!-- Görünüm (sadece yönetici) -->
+      <section id="tabGorunum" hidden>
+        <div class="card">
+          <h3>Renk</h3>
+          <div class="secenek" id="gRenk"></div>
+        </div>
+        <div class="card">
+          <h3>Desen</h3>
+          <p class="small muted" style="margin:-6px 0 14px">Müşteri sitesinde logonun arkasında görünür.</p>
+          <div class="secenek" id="gDesen"></div>
         </div>
       </section>
     </div>
@@ -343,6 +477,11 @@ input::placeholder{color:#6d8178}
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="ustb" id="ustb" role="alert">
+  <img src="icon-192.png" alt="" width="42" height="42">
+  <div><b id="ustbBaslik">Yeni randevu</b><span id="ustbMetin"></span></div>
+  <button class="ic" id="ustbGor" type="button">Gör</button>
+</div>
 
 <script type="module">
 /* =====================================================================
@@ -386,6 +525,40 @@ const uzunTarih = t => { const d = tarihObj(t); return `${d.getDate()} ${AY_UZUN
 const slotId = r => `${r.berber}_${r.tarih}_${r.saat.replace(":","")}`;
 const harf = ad => (String(ad).trim()[0] || "?").toLocaleUpperCase("tr");
 const mailGecerli = m => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);
+const hexGecerli = c => typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c);
+function yaziRengi(hex){
+  const n = parseInt(hex.slice(1), 16), r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255;
+  return (0.299*r + 0.587*g + 0.114*b) > 165 ? "#1A140A" : "#FFFFFF";
+}
+const renkStil = b => hexGecerli(b && b.renk) ? `style="--b:${b.renk};--bt:${yaziRengi(b.renk)}"` : "";
+const monoHtml = b => `<span class="mono${hexGecerli(b.renk) ? " renkli" : ""}">${esc(harf(b.ad))}</span>`;
+const BERBER_RENKLERI = [
+  ["#B8913F","Altın"],["#8E2A35","Bordo"],["#B23A3A","Kırmızı"],["#A8572C","Bakır"],["#1F6B52","Zümrüt"],
+  ["#5E6B3A","Haki"],["#22396B","Lacivert"],["#1F5F6B","Petrol"],["#5B3A78","Mor"],["#3A3F44","Antrasit"],["#8A9097","Gümüş"],
+];
+const RENK_TEMALARI = [
+  { id:"klasik", ad:"Klasik", not:"Koyu yeşil ve altın", p:["#0F1A17","#172823","#C9A86A","#EEE6D5"] },
+  { id:"siyah",  ad:"Siyah & Beyaz", not:"Sade ve keskin", p:["#000000","#1C1C1C","#FFFFFF","#9C9C9C"] },
+  { id:"krem",   ad:"Beyaz & Krem", not:"Açık, sıcak tonlar", p:["#F6F0E4","#FFFFFF","#2B2119","#7A5A2E"] },
+];
+const DESENLER = [
+  { id:"panel", ad:"Ahşap panel", not:"İnce dikey çizgiler" },
+  { id:"direk", ad:"Berber direği", not:"Kırmızı, beyaz, mavi şerit" },
+  { id:"dama",  ad:"Damalı zemin", not:"Siyah-beyaz karo" },
+  { id:"makas", ad:"Makas & tarak", not:"Hafif ikon deseni" },
+  { id:"sade",  ad:"Sade", not:"Desensiz" },
+];
+const TEMA_BG = { klasik:"#0F1A17", siyah:"#000000", krem:"#F6F0E4" };
+function temaUygula(g){
+  const renk = RENK_TEMALARI.some(x => x.id === g.renk) ? g.renk : "klasik";
+  const desen = DESENLER.some(x => x.id === g.desen) ? g.desen : "panel";
+  const h = document.documentElement;
+  h.dataset.renk = renk; h.dataset.desen = desen;
+  h.style.setProperty("--makas-img", window.cbMakas ? window.cbMakas(renk === "siyah" ? "#FFFFFF" : "#C9A86A") : "none");
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = TEMA_BG[renk];
+  lsSet("cb_tema", { renk, desen });
+  return { renk, desen };
+}
 const rastgele = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), x => "abcdefghjkmnpqrstuvwxyz23456789"[x % 31]).join("");
 function yeniId(ad){
   const tr = {ç:"c",ğ:"g",ı:"i",ö:"o",ş:"s",ü:"u"};
@@ -490,7 +663,7 @@ function demoApi(){
     return {
       berberler: Object.fromEntries(b.map(([id, ad], i) => [id, { ad, sira:i, bildirim:"caferbarber-" + rastgele(10) }])),
       yetkiler: Object.fromEntries(b.map(([id]) => [id + "@demo.com", { berber:id }])),
-      ayarlar:{}, randevular:{},
+      ayarlar:{}, randevular:{}, site:{ renk:"klasik", desen:"panel" },
     };
   };
   const load = () => lsGet(KEY, null) || seed();
@@ -514,6 +687,9 @@ function demoApi(){
       save();
     },
     async berberSil(id, email){ delete db.berberler[id]; if (email) delete db.yetkiler[email]; save(); },
+    async berberRenk(id, renk){ if (db.berberler[id]){ db.berberler[id].renk = renk; save(); } },
+    watchSite: cb => sub(() => cb(db.site || {})),
+    async saveSite(g){ db.site = { ...(db.site || {}), ...g }; save(); },
     async rol(email){ return { yonetici: email === yonetici, berber: (db.yetkiler[email] || {}).berber || null }; },
     watchAyar: (id, cb) => sub(() => cb({ ...VARSAYILAN, ...(db.ayarlar[id] || {}) })),
     saveAyar: async (id, data) => { db.ayarlar[id] = data; save(); },
@@ -524,8 +700,10 @@ function demoApi(){
       db.randevular[id] = { ...r, id, olusturma: Date.now() }; save(); return id;
     },
     async login(email){ user = email; try{ sessionStorage.setItem("cb_demo_user", email); }catch(e){} authSubs.forEach(f => f(user)); },
+    async girisEposta(){}, async kayitEposta(){}, async sifreSifirla(){}, async dogrulamaGonder(){},
+    async dogrulamaKontrol(){ return user ? { email:user, dogru:true } : null; },
     async logout(){ user = null; try{ sessionStorage.removeItem("cb_demo_user"); }catch(e){} authSubs.forEach(f => f(null)); },
-    onAuth(cb){ authSubs.add(cb); cb(user); },
+    onAuth(cb){ const f = u => cb(u ? { email:u, dogru:true } : null); authSubs.add(f); f(user); },
     watchRandevular: (b, cb) => sub(() => cb(Object.values(db.randevular).filter(r => r.berber === b))),
     async cancel(id){ delete db.randevular[id]; save(); },
   };
@@ -538,6 +716,8 @@ async function firebaseApi(){
   ]);
   const app = initializeApp(CONFIG.firebase);
   const fs = F.getFirestore(app), auth = A.getAuth(app);
+  auth.languageCode = "tr";
+  const kim = u => u && u.email ? { email:u.email.toLowerCase(), dogru:!!u.emailVerified } : null;
   const d = (...p) => F.doc(fs, ...p);
   const hata = cb => e => { console.error(e); if (cb) cb(); };
   return {
@@ -557,6 +737,9 @@ async function firebaseApi(){
       if (eskiMail !== yeniMail){ if (eskiMail) b.delete(d("yetkiler", eskiMail)); b.set(d("yetkiler", yeniMail), { berber:id }); }
       await b.commit();
     },
+    berberRenk: (id, renk) => F.updateDoc(d("berberler", id), { renk }),
+    watchSite: cb => F.onSnapshot(d("site", "gorunum"), s => cb(s.exists() ? s.data() : {}), hata(() => cb({}))),
+    saveSite: g => F.setDoc(d("site", "gorunum"), g, { merge:true }),
     async berberSil(id, email){
       const b = F.writeBatch(fs);
       b.delete(d("berberler", id)); if (email) b.delete(d("yetkiler", email));
@@ -590,8 +773,21 @@ async function firebaseApi(){
         throw e;
       }
     },
+    girisEposta: (e, s) => A.signInWithEmailAndPassword(auth, e, s),
+    async kayitEposta(e, s){
+      const c = await A.createUserWithEmailAndPassword(auth, e, s);
+      await A.sendEmailVerification(c.user);
+    },
+    sifreSifirla: e => A.sendPasswordResetEmail(auth, e),
+    dogrulamaGonder: () => auth.currentUser ? A.sendEmailVerification(auth.currentUser) : Promise.resolve(),
+    async dogrulamaKontrol(){
+      if (!auth.currentUser) return null;
+      await auth.currentUser.reload();
+      await auth.currentUser.getIdToken(true);
+      return kim(auth.currentUser);
+    },
     logout: () => A.signOut(auth),
-    onAuth: cb => A.onAuthStateChanged(auth, u => cb(u && u.email ? u.email.toLowerCase() : null)),
+    onAuth: cb => A.onAuthStateChanged(auth, u => cb(kim(u))),
     watchRandevular: (b, cb) => F.onSnapshot(
       F.query(F.collection(fs, "randevular"), F.where("berber", "==", b)),
       s => cb(s.docs.map(x => ({ id:x.id, ...x.data() }))),
@@ -627,6 +823,11 @@ const berberAd = id => (berberBul(id) || {}).ad || "Berber";
 const berberDinleyiciler = new Set();
 if (api) api.watchBerberler(list => { BERBERLER = list; berberDinleyiciler.forEach(f => f()); });
 
+/* Site görünümü (renk + desen) */
+let GORUNUM = temaUygula(lsGet("cb_tema", {}));
+const gorunumDinleyiciler = new Set();
+if (api) api.watchSite(g => { GORUNUM = temaUygula(g); gorunumDinleyiciler.forEach(f => f()); });
+
 /* =====================================================================
    MÜŞTERİ — randevu alma
    ===================================================================== */
@@ -643,8 +844,8 @@ function renderBenim(){
 function renderBerberler(){
   if (st.berber && !berberBul(st.berber)){ sifirla(); adimlar(); }
   $("#berberler").innerHTML = BERBERLER.length ? BERBERLER.map(b => `
-    <button class="berber${st.berber === b.id ? " sel" : ""}" data-berber="${esc(b.id)}" aria-pressed="${st.berber === b.id}">
-      <span class="mono">${esc(harf(b.ad))}</span><span>${esc(b.ad)}</span>
+    <button class="berber${st.berber === b.id ? " sel" : ""}" data-berber="${esc(b.id)}" aria-pressed="${st.berber === b.id}" ${renkStil(b)}>
+      ${monoHtml(b)}<span>${esc(b.ad)}</span>
     </button>`).join("") : '<p class="muted" style="grid-column:1/-1">Berber listesi yükleniyor…</p>';
 }
 berberDinleyiciler.add(renderBerberler);
@@ -754,6 +955,7 @@ if (api && api.demo){
   $("#gAciklama").textContent = "Demo: hangi hesapla gireceğini seç.";
   $("#gDemo").hidden = false;
   $("#gBtn").innerHTML = "<span>Giriş yap</span>"; $("#gBtn").classList.remove("google");
+  $("#ePostaAlan").hidden = true;
   const doldur = () => { $("#gDemoSec").innerHTML = api.demoHesaplar().map(h => `<option value="${esc(h.email)}">${esc(h.ad)}${h.yonetici ? " (yönetici)" : ""}</option>`).join(""); };
   doldur(); berberDinleyiciler.add(doldur);
 }
@@ -769,16 +971,77 @@ $("#gBtn").onclick = async () => {
 };
 document.addEventListener("click", e => { if (e.target.closest("[data-cikis]")) api.logout(); });
 
-function ekran(ad){ ["giris","yetkisiz","pano"].forEach(x => $("#" + x).hidden = x !== ad); }
+/* E-posta + şifre (iCloud vb.) */
+let kayitModu = false;
+function authHata(e){
+  const c = e && e.code || "";
+  if (c === "auth/invalid-credential" || c === "auth/wrong-password" || c === "auth/user-not-found" || c === "auth/invalid-login-credentials")
+    return "E-posta veya şifre hatalı. İlk kez giriyorsan \"Şifre oluştur\"a bas.";
+  if (c === "auth/email-already-in-use") return "Bu e-postayla zaten hesap var. Giriş yap ya da \"Şifremi unuttum\"a bas.";
+  if (c === "auth/weak-password") return "Şifre en az 6 karakter olmalı.";
+  if (c === "auth/invalid-email") return "E-posta adresini kontrol et.";
+  if (c === "auth/too-many-requests") return "Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.";
+  if (c === "auth/network-request-failed") return "İnternet bağlantını kontrol et.";
+  if (c === "auth/operation-not-allowed") return "E-posta ile giriş Firebase'de açılmamış.";
+  return "Giriş yapılamadı. Tekrar dene.";
+}
+function gMesaj(hata, bilgi){
+  const h = $("#gHata"), b = $("#gBilgi");
+  h.textContent = hata || ""; h.hidden = !hata;
+  b.textContent = bilgi || ""; b.hidden = !bilgi;
+}
+function kayitModuAyarla(k){
+  kayitModu = k;
+  $("#eBtn").textContent = k ? "Şifreyi oluştur" : "Giriş yap";
+  $("#eMod").textContent = k ? "Zaten şifren var mı? Giriş yap" : "İlk kez mi giriyorsun? Şifre oluştur";
+  $("#eSifre").autocomplete = k ? "new-password" : "current-password";
+  gMesaj("");
+}
+$("#eMod").onclick = () => kayitModuAyarla(!kayitModu);
+$("#eForm").addEventListener("submit", async e => {
+  e.preventDefault(); sesHazirla();
+  const mail = $("#eMail").value.trim().toLowerCase(), sifre = $("#eSifre").value;
+  if (!mailGecerli(mail)) return gMesaj("E-posta adresini yaz.");
+  if (sifre.length < 6) return gMesaj("Şifre en az 6 karakter olmalı.");
+  const btn = $("#eBtn"); btn.disabled = true; gMesaj("");
+  try{ kayitModu ? await api.kayitEposta(mail, sifre) : await api.girisEposta(mail, sifre); $("#eSifre").value = ""; }
+  catch(err){ console.error(err); gMesaj(authHata(err)); }
+  finally{ btn.disabled = false; }
+});
+$("#eUnut").onclick = async () => {
+  const mail = $("#eMail").value.trim().toLowerCase();
+  if (!mailGecerli(mail)) return gMesaj("Önce yukarıya e-posta adresini yaz, sonra \"Şifremi unuttum\"a bas.");
+  try{ await api.sifreSifirla(mail); gMesaj("", "Şifre yenileme linki e-postana gönderildi. Gelmediyse Gereksiz klasörüne bak."); }
+  catch(err){ console.error(err); gMesaj(authHata(err)); }
+};
+$("#dTamam").onclick = async () => {
+  const h = $("#dHata"); h.hidden = true; $("#dTamam").disabled = true;
+  try{
+    const u = await api.dogrulamaKontrol();
+    if (u && u.dogru) oturum(u);
+    else { h.textContent = "Henüz doğrulanmamış görünüyor. Maildeki linke dokunduktan sonra tekrar dene."; h.hidden = false; }
+  }catch(err){ console.error(err); h.textContent = "Kontrol edilemedi. Tekrar dene."; h.hidden = false; }
+  finally{ $("#dTamam").disabled = false; }
+};
+$("#dTekrar").onclick = async () => {
+  try{ await api.dogrulamaGonder(); toast("Doğrulama linki tekrar gönderildi."); }
+  catch(err){ console.error(err); toast(authHata(err)); }
+};
 
-async function oturum(email){
+function ekran(ad){ ["giris","dogrula","yetkisiz","pano"].forEach(x => $("#" + x).hidden = x !== ad); }
+
+async function oturum(u){
   panelDurdur();
-  if (!email){ ekran("giris"); return; }
+  if (!u){ ekran("giris"); return; }
+  if (!u.dogru){ $("#dMail").textContent = u.email; ekran("dogrula"); return; }
+  const email = u.email;
   const r = await api.rol(email);
   if (!r.yonetici && !r.berber){ $("#yEmail").textContent = email; ekran("yetkisiz"); return; }
   Object.assign(pn, { email, yonetici:r.yonetici, berberim:r.berber });
   ekran("pano");
   $("#tabBerberBtn").hidden = !pn.yonetici;
+  $("#tabGorunumBtn").hidden = !pn.yonetici;
+  renderGorunum();
   $("#pSecWrap").hidden = !pn.yonetici;
   if (pn.yonetici) pn.unY = api.watchYetkiler(y => { pn.yetkiler = y; renderBerberYonetim(); });
   panelBerberleri();
@@ -801,7 +1064,7 @@ function panelBerberleri(){
   $("#pRol").textContent = pn.yonetici ? "Yönetici" : "Berber";
   $("#tabloYok").hidden = !!hedef; $("#tabloVar").hidden = !hedef;
   if (hedef !== pn.gorunen) berberGoster(hedef);
-  else { renderBildirimKodu(); }
+  else { renderBildirimKodu(); renderRenkSecici(); }
   renderBerberYonetim();
 }
 berberDinleyiciler.add(panelBerberleri);
@@ -810,7 +1073,7 @@ $("#pSec").onchange = e => berberGoster(e.target.value);
 function berberGoster(id){
   if (pn.unR) pn.unR(); if (pn.unA) pn.unA();
   Object.assign(pn, { gorunen:id, list:[], ayar:null, formHazir:false, ilk:true, temizlendi:false, unR:null, unA:null });
-  renderBildirimKodu();
+  renderBildirimKodu(); renderRenkSecici();
   if (!id){ $("#pTablo").innerHTML = ""; return; }
   pn.unR = api.watchRandevular(id, list => {
     if (!pn.ilk){
@@ -874,9 +1137,32 @@ $("#bildirimBtn").onclick = async () => {
   try{ await Notification.requestPermission(); }catch(e){}
   bildirimButonu();
 };
+let ustbRandevu = null;
+function ustBildirim(baslik, metin, r){
+  ustbRandevu = r || null;
+  $("#ustbBaslik").textContent = baslik; $("#ustbMetin").textContent = metin;
+  $("#ustbGor").hidden = !r;
+  const el = $("#ustb"); el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
+  clearTimeout(ustBildirim.h); ustBildirim.h = setTimeout(() => el.classList.remove("show"), 9000);
+}
+function ustbKapat(){ $("#ustb").classList.remove("show"); }
+$("#ustb").addEventListener("click", () => {
+  const r = ustbRandevu; ustbKapat();
+  if (!r || !pn.email) return;
+  pn.tarih = r.tarih;
+  $("#tabs [data-tab='tablo']").click();
+  renderPanelGunler(); renderTablo();
+  $("#pTablo").scrollIntoView({ behavior:"smooth", block:"start" });
+});
+{ // yukarı kaydırınca kapanır
+  let y0 = null;
+  $("#ustb").addEventListener("touchstart", e => { y0 = e.touches[0].clientY; }, { passive:true });
+  $("#ustb").addEventListener("touchmove", e => { if (y0 !== null && y0 - e.touches[0].clientY > 25){ y0 = null; ustbKapat(); } }, { passive:true });
+}
 async function yeniRandevu(r){
   const baslik = "Yeni randevu", govde = `${r.ad}, ${uzunTarih(r.tarih)} saat ${r.saat}`;
-  toast(`${baslik}: ${govde}`); bip();
+  ustBildirim(baslik, govde, r); bip();
+  if (document.visibilityState === "visible") return;
   if (!("Notification" in window) || Notification.permission !== "granted") return;
   try{
     const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
@@ -900,6 +1186,7 @@ $("#tabs").addEventListener("click", e => {
   $("#tabTablo").hidden = b.dataset.tab !== "tablo";
   $("#tabAyar").hidden = b.dataset.tab !== "ayar";
   $("#tabBerber").hidden = b.dataset.tab !== "berber";
+  $("#tabGorunum").hidden = b.dataset.tab !== "gorunum";
 });
 
 /* Günlük tablo */
@@ -1023,15 +1310,15 @@ function renderBerberYonetim(){
   $("#bListe").innerHTML = BERBERLER.length ? BERBERLER.map(b => {
     const mail = berberMail(b.id);
     if (duzenlenen === b.id) return `<div class="brow">
-      <span class="mono">${esc(harf(b.ad))}</span><div><b>${esc(b.ad)}</b><span>${esc(mail)}</span></div><span></span>
+      <span ${renkStil(b)}>${monoHtml(b)}</span><div><b>${esc(b.ad)}</b><span>${esc(mail)}</span></div><span></span>
       <div class="duzen">
         <label>Adı<input data-dad value="${esc(b.ad)}" maxlength="30"></label>
-        <label>Gmail adresi<input data-dmail type="email" value="${esc(mail)}"></label>
+        <label>E-posta adresi<input data-dmail type="email" value="${esc(mail)}"></label>
         <div class="row2"><button class="btn ghost sm" data-vazgec>Vazgeç</button><button class="btn sm" data-kaydet="${esc(b.id)}">Kaydet</button></div>
       </div></div>`;
     return `<div class="brow">
-      <span class="mono">${esc(harf(b.ad))}</span>
-      <div><b>${esc(b.ad)}</b><span>${esc(mail || "Gmail eklenmemiş")}</span></div>
+      <span ${renkStil(b)}>${monoHtml(b)}</span>
+      <div><b>${esc(b.ad)}</b><span>${esc(mail || "E-posta eklenmemiş")}</span></div>
       <div><button class="ic" data-duzenle="${esc(b.id)}">Düzenle</button><button class="ic x" data-bsil="${esc(b.id)}">Sil</button></div>
     </div>`;
   }).join("") : '<div class="empty">Henüz berber yok.</div>';
@@ -1041,8 +1328,8 @@ $("#bEkle").onclick = async () => {
   const mail = $("#bMail").value.trim().toLowerCase();
   const h = $("#bHata"), hata = m => { h.textContent = m; h.hidden = !m; };
   if (ad.length < 2) return hata("Berberin adını yaz.");
-  if (!mailGecerli(mail)) return hata("Geçerli bir Gmail adresi yaz.");
-  if (pn.yetkiler.some(y => y.email === mail && berberBul(y.berber))) return hata("Bu Gmail başka bir berbere ekli.");
+  if (!mailGecerli(mail)) return hata("Geçerli bir e-posta adresi yaz.");
+  if (pn.yetkiler.some(y => y.email === mail && berberBul(y.berber))) return hata("Bu e-posta başka bir berbere ekli.");
   hata(""); $("#bEkle").disabled = true;
   try{ await api.berberEkle(ad, mail); $("#bAd").value = ""; $("#bMail").value = ""; toast(`${ad} eklendi.`); }
   catch(e){ console.error(e); hata("Eklenemedi. Tekrar dene."); }
@@ -1057,8 +1344,8 @@ $("#bListe").addEventListener("click", async e => {
     const ad = kutu.querySelector("[data-dad]").value.trim().replace(/\s+/g, " ");
     const mail = kutu.querySelector("[data-dmail]").value.trim().toLowerCase();
     if (ad.length < 2) return toast("Berberin adını yaz.");
-    if (!mailGecerli(mail)) return toast("Geçerli bir Gmail adresi yaz.");
-    if (pn.yetkiler.some(y => y.email === mail && y.berber !== id && berberBul(y.berber))) return toast("Bu Gmail başka bir berbere ekli.");
+    if (!mailGecerli(mail)) return toast("Geçerli bir e-posta adresi yaz.");
+    if (pn.yetkiler.some(y => y.email === mail && y.berber !== id && berberBul(y.berber))) return toast("Bu e-posta başka bir berbere ekli.");
     k.disabled = true;
     try{ await api.berberGuncelle(id, ad, berberMail(id), mail); duzenlenen = null; toast("Kaydedildi."); renderBerberYonetim(); }
     catch(err){ console.error(err); k.disabled = false; toast("Kaydedilemedi. Tekrar dene."); }
@@ -1078,6 +1365,44 @@ $("#bListe").addEventListener("click", async e => {
   }
 });
 
+/* Berberin menü rengi */
+function renderRenkSecici(){
+  const b = pn.gorunen ? berberBul(pn.gorunen) : null;
+  if (!b){ $("#bRenkler").innerHTML = ""; $("#bOnizle").innerHTML = ""; return; }
+  const secili = hexGecerli(b.renk) ? b.renk.toUpperCase() : null;
+  $("#bRenkler").innerHTML = BERBER_RENKLERI.map(([c, ad]) =>
+    `<button class="sw" style="--c:${c}" data-renk="${c}" aria-pressed="${secili === c}" aria-label="${ad}" title="${ad}"></button>`).join("");
+  if (secili) $("#bOzelRenk").value = secili.toLowerCase();
+  $("#bOnizle").setAttribute("style", hexGecerli(b.renk) ? `--b:${b.renk};--bt:${yaziRengi(b.renk)}` : "");
+  $("#bOnizle").innerHTML = `${monoHtml(b)}<div><b>${esc(b.ad)}</b><div class="small muted">Müşterinin göreceği hali</div></div>`;
+}
+async function renkKaydet(c){
+  if (!pn.gorunen || !hexGecerli(c)) return;
+  try{ await api.berberRenk(pn.gorunen, c.toUpperCase()); toast("Rengin kaydedildi."); }
+  catch(e){ console.error(e); toast("Kaydedilemedi. Tekrar dene."); }
+}
+$("#bRenkler").addEventListener("click", e => { const s = e.target.closest("[data-renk]"); if (s) renkKaydet(s.dataset.renk); });
+$("#bOzelRenk").addEventListener("change", e => renkKaydet(e.target.value));
+
+/* Site görünümü (yönetici) */
+function renderGorunum(){
+  if (!pn.yonetici) return;
+  $("#gRenk").innerHTML = RENK_TEMALARI.map(t => `<button class="opt" data-grenk="${t.id}" aria-pressed="${GORUNUM.renk === t.id}">
+      <span class="palet">${t.p.map(c => `<i style="background:${c}"></i>`).join("")}</span>
+      <span>${esc(t.ad)}</span><small>${esc(t.not)}</small></button>`).join("");
+  $("#gDesen").innerHTML = DESENLER.map(t => `<button class="opt" data-gdesen="${t.id}" aria-pressed="${GORUNUM.desen === t.id}">
+      <span class="dp d-${t.id}"></span><span>${esc(t.ad)}</span><small>${esc(t.not)}</small></button>`).join("");
+}
+gorunumDinleyiciler.add(renderGorunum);
+async function gorunumKaydet(g){
+  const eski = GORUNUM;
+  GORUNUM = temaUygula({ ...GORUNUM, ...g }); renderGorunum();
+  try{ await api.saveSite(GORUNUM); toast("Görünüm kaydedildi. Müşteri sitesi de güncellendi."); }
+  catch(e){ console.error(e); GORUNUM = temaUygula(eski); renderGorunum(); toast("Kaydedilemedi. Tekrar dene."); }
+}
+$("#gRenk").addEventListener("click", e => { const b = e.target.closest("[data-grenk]"); if (b) gorunumKaydet({ renk:b.dataset.grenk }); });
+$("#gDesen").addEventListener("click", e => { const b = e.target.closest("[data-gdesen]"); if (b) gorunumKaydet({ desen:b.dataset.gdesen }); });
+
 /* =====================================================================
    SAYFA YÖNLENDİRME
    ===================================================================== */
@@ -1090,7 +1415,7 @@ function route(){
 }
 window.addEventListener("hashchange", route);
 route();
-if (api) api.onAuth(email => oturum(email));
+if (api) api.onAuth(u => oturum(u));
 </script>
 </body>
 </html>
